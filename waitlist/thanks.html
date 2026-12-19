@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in · Bare Minimum</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="img/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#FBF6EC;--ink:#2F2C36;--sub:#5F5967;--card:#FFFDF8;--line:#E3DACB;--em:#D9785C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:560px;margin:0 auto;padding:20px 22px 40px;flex:1;display:flex;flex-direction:column}
+.word{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'opsz' 144;font-size:24px;font-weight:600;font-style:italic;text-decoration:none;color:inherit}
+.word i{color:var(--em);font-style:normal}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px 0}
+.jar{width:150px;height:auto;margin:0 auto}
+.fc{font-family:'Caveat',cursive;font-weight:700;color:var(--em);font-size:28px;margin-top:18px}
+h1{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'opsz' 144;font-weight:600;font-size:clamp(40px,11vw,58px);line-height:1;letter-spacing:-.02em;margin:4px 0 0}
+h1 em{color:var(--em);font-style:italic}
+p{color:var(--sub);font-size:18px;margin:16px auto 0;max-width:420px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;margin:26px auto 0;max-width:420px;text-align:left}
+.card b{display:block;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'opsz' 144;font-size:20px}
+.card span{color:var(--sub);font-size:15.5px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{font:700 16px 'Inter Tight',sans-serif;border:0;cursor:pointer;background:var(--em);color:#fff;padding:14px 24px;border-radius:28px;text-decoration:none}
+.btn.out{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+footer{text-align:center;font-size:14px;color:var(--sub)}
+footer a{color:var(--sub)}
+@media (prefers-reduced-motion:no-preference){
+ .m{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both}
+ .m:nth-of-type(1){animation-delay:.15s}.m:nth-of-type(2){animation-delay:.35s}.m:nth-of-type(3){animation-delay:.55s}
+ .lid{animation:lid .4s cubic-bezier(.3,1.6,.5,1) .9s both;transform-box:fill-box;transform-origin:center}
+ @keyframes drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+ @keyframes lid{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="word" href="./">bare minimum<i>.</i></a>
+ <main>
+  <svg class="jar" viewBox="0 0 80 118" aria-hidden="true">
+   <defs>
+    <pattern id="hp" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F6C4AE"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D9785C" stroke-width="2" opacity=".7"/></pattern>
+    <pattern id="hb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#C8DCF1"/><line x1="1" y1="0" x2="1" y2="5" stroke="#6D9DD0" stroke-width="2" opacity=".7"/></pattern>
+    <pattern id="hy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F8E7AA"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D6AE3C" stroke-width="2" opacity=".7"/></pattern>
+    <filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+   </defs>
+   <rect x="6" y="18" width="68" height="94" rx="18" fill="#FFFDF8"/>
+   <g class="m"><circle cx="27" cy="96" r="11.5" fill="url(#hp)" stroke="#2F2C36" stroke-width="1.6"/><circle cx="23" cy="92" r="2.4" fill="#fff"/></g>
+   <g class="m"><circle cx="53" cy="96" r="11.5" fill="url(#hb)" stroke="#2F2C36" stroke-width="1.6"/><circle cx="49" cy="92" r="2.4" fill="#fff"/></g>
+   <g class="m"><circle cx="40" cy="75" r="11.5" fill="url(#hy)" stroke="#D6AE3C" stroke-width="2.6"/><circle cx="36" cy="71" r="2.4" fill="#fff"/><path d="M49 63.5L50.4 67 54 68.4 50.4 69.8 49 73.3 47.6 69.8 44 68.4 47.6 67Z" fill="#D6AE3C" stroke="#2F2C36" stroke-width=".8"/></g>
+   <path d="M6 24Q6 112 24 112H56Q74 112 74 24" fill="none" stroke="#2F2C36" stroke-width="2.6" filter="url(#wob)"/>
+   <rect class="lid" x="2" y="11" width="76" height="13" rx="5" fill="url(#hp)" stroke="#2F2C36" stroke-width="2"/>
+  </svg>
+  <div class="fc">first marble in</div>
+  <h1>You're in. <em>Lid on.</em></h1>
+  <p>Your email's confirmed and you're on the Bare Minimum waitlist. We'll let you know as soon as early access opens.</p>
+  <div class="card"><b>What happens next?</b><span>We're building it now. Waitlist members get first access, in small groups. Until then, the odd short email with a myth busted or a study explained. Unsubscribe any time.</span></div>
+  <div class="btns">
+   <button class="btn" type="button" id="share">Share with a friend</button>
+  </div>
+ </main>
+ <footer><a href="https://www.joinbareminimum.com/privacy/" target="_blank" rel="noopener">Privacy</a></footer>
+</div>
+<script>
+document.getElementById('share').onclick=async e=>{const url=new URL('./',location.href).href,text='The workout app for people who hate working out. Join the waitlist:';
+ if(navigator.share){try{await navigator.share({title:'Bare Minimum',text,url});}catch(_){}}
+ else{try{await navigator.clipboard.writeText(url);e.target.textContent='Link copied ✓';}catch(_){}}};
+</script>
+</body>
+</html>

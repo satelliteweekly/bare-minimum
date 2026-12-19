@@ -9,6 +9,7 @@
 4. **Waitlist landing page.** Built (draft): `waitlist/index.html` and `waitlist/privacy.html`. Once Pages is on, it lives at `/bare-minimum/waitlist/`.
    - **To do (George):**
      - ~~Set `GHOST_URL` and `NEWSLETTER`~~ Done 19 Dec: `https://www.joinbareminimum.com` (the Ghost site's custom domain; `satellite-weekly.ghost.io` redirects there, and browsers block the redirect) and "Bare Minimum waitlist". Checked from Claude's session: Ghost accepts cross-site requests, and a dry run with an invalid email got Ghost's normal validation error. Adding `?preview` to the URL fakes a successful sign-up for testing.
+     - Confirm link: set Ghost's free-tier **Welcome page** to `…/waitlist/thanks.html`, so confirming lands on "You're in" and not the Ghost homepage.
      - Test one real sign-up end to end: the confirm email arrives, and the member appears in Ghost with the right labels.
      - Privacy: the waitlist links to the existing Ghost privacy page (joinbareminimum.com/privacy). The draft `privacy.html` was removed. George to add 2 lines to the Ghost page: the optional sign-up questions, and that the sign-up page is hosted on GitHub Pages.
    - The form posts to Ghost's members API with double opt-in. It labels members `bare-minimum-waitlist`, plus optional `kit-*` and `why-*` labels from the 2 questions.
