@@ -71,5 +71,5 @@ Check claims against the papers before using them in marketing. No "guaranteed" 
 ## Business plan (so far)
 
 1. **Shop front first:** clickable demo, TikTok and social content, and a waitlist landing page to gauge interest before the full build.
-2. **Waitlist** collected through Ghost, on the paused Satellite Weekly site, as a separate "Bare Minimum early access" newsletter.
+2. **Waitlist** collected through Ghost, on the paused Satellite Weekly site, as a separate "Bare Minimum waitlist" newsletter.
 3. **Ideas raised, not yet decided:** a founding-member price test.
