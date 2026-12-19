@@ -2,7 +2,41 @@
 
 Newest first. Record what was decided, and what was tried and dropped, so it isn't re-proposed.
 
+## 2026-12-19
+- **Ad carousel is the phone-led set** (this replaces the 14 Dec "statement" pick):
+  1. "The workout app for people who hate working out." (home screen)
+  2. "Every hard set drops a marble." (log a set, shiny marble)
+  3. "2 × 20 minutes a week. That's the plan." (plan reveal)
+  4. "Fill every jar. That's your week." (every jar lid on)
+  5. "Built by an exercise scientist." (science screen, waitlist CTA)
+  - Rendered at 1080×1350 (feed) and 1080×1920 (TikTok, Reels and Stories).
+- **Instagram logo: "bm" monogram** in Fraunces italic, with a peach marble as the full stop, on cream (option C of five).
+- **The marbles-per-jar number is not decided.** Marketing must not say "4 marbles". Ads now say "fill a jar" and "a few hard sets per muscle". The demo still uses 4 for now.
+
+## 2026-12-19 (later)
+- **No timing or frequency in marketing yet.** Session length, sessions per week and the 7-minute mode aren't decided (the app isn't built), just like the marble count.
+  - The landing page now has no minutes or sessions per week. The app screens on it were re-captured without session times.
+  - It still uses the weekly jar idea ("fill a jar for every muscle, every week", the shelf of weeks) and the cited frequency study.
+  - The ad carousel and promo video still mention "40 minutes", "2 × 20" and "2 short sessions". They need re-cutting before they run.
+- **Waitlist landing page built** in the same style, as a custom page rather than the Ghost embed, so it matches the ads.
+  - Hero: "The workout app for people who hate working out."
+  - Sections: how it works (3 steps), the 7-minute version, the shelf, the science (3 cited cards plus credentials, no name), an FAQ (it says the waitlist is free and the app's price isn't set yet), and a closing CTA.
+  - It doesn't mention "4 marbles".
+  - Sign-up goes direct to the Ghost members API, with 2 optional research questions saved as labels.
+  - Fonts are self-hosted and there are no trackers yet.
+
 ## 2026-12-14
+- **First ad carousel chosen: the "statement" style.** Big left-aligned Fraunces headline, short Inter Tight sub, a small hand-drawn doodle, no phone except on slide 4.
+  1. "You don't need a 6-day split." (seven empty jars)
+  2. "Most plans are too big to stick to." (overflowing jar)
+  3. "4 hard sets. Per muscle, per week." (Schoenfeld et al., 2017)
+  4. "Every hard set drops a marble." (the log-a-set screen, shiny marble)
+  5. "Do the least that still works." (seven full jars, waitlist CTA)
+- Made in two sizes: Instagram 1080×1350 (4:5) and TikTok 1080×1920 (9:16, with the bottom and right edges kept clear for TikTok's UI).
+- **Positioning widened** from "beginners" to anyone who doesn't want to overcomplicate getting stronger. Hooks lean provocative.
+- **Ads don't name George.** "Exercise scientist" only.
+- **Promo video v1:** 21 s, 9:16, follows George's script ("What if the gym was a game?…"). Fast zooms into the demo, marble clink sound effects, no voiceover yet.
+- Explored and not taken forward: the phone-led carousel (with "hate working out", "hate the gym", "doing too much" and "stop overcomplicating" covers) and the minimal jar-only carousel.
 - **Context lives in this repo** (`CLAUDE.md` + `docs/`). Build and deployment move to Claude Code, working from this repo.
 
 ## 2026-12-11
