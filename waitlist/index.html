@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bare Minimum: the workout app for people who hate working out</title>
+<meta name="description" content="The least training that still builds muscle, made into a game you'll keep playing. Fill a jar for every muscle, every week. Coming soon. Join the waitlist, free.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bare Minimum: the workout app for people who hate working out">
+<meta property="og:description" content="The least training that still builds muscle. Coming soon. Join the waitlist, free.">
+<meta property="og:image" content="https://satelliteweekly.github.io/bare-minimum/waitlist/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Fraunces-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* ============ SETTINGS (George: fill these in) ============
+   The sign-up posts straight to your Ghost site's members API.
+   1. GHOST_URL: your Ghost site address, e.g. https://satelliteweekly.com (no trailing slash).
+   2. NEWSLETTER: the exact name of the Ghost newsletter for the waitlist.
+   Until GHOST_URL is set, the form says sign-ups aren't open yet. */
+</style>
+<script>
+const GHOST_URL = '';
+const NEWSLETTER = 'Bare Minimum early access';
+const LABEL = 'bare-minimum-waitlist';
+</script>
+<style>
+:root{--bg:#FBF6EC;--ink:#2F2C36;--sub:#5F5967;--card:#FFFDF8;--line:#E3DACB;--em:#D9785C;--em-d:#C4654A;--gold:#D6AE3C;--sage:#4F8A49;
+--fh:'Fraunces',Georgia,serif;--fb:'Inter Tight',system-ui,-apple-system,sans-serif;--fc:'Caveat',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+.fh{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144}
+.fc{font-family:var(--fc);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.word{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:24px;font-weight:600;font-style:italic;letter-spacing:-.01em;text-decoration:none}
+.word i{color:var(--em);font-style:normal}
+.navbtn{font:600 15px var(--fb);background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:30px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:18px 0 40px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--sub);
+ background:var(--card);border:1.5px solid var(--line);padding:6px 12px;border-radius:20px}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--em)}
+h1{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-weight:600;font-size:clamp(40px,9.6vw,62px);line-height:1.0;letter-spacing:-.025em;margin:16px 0 0}
+h1 em,h2 em{color:var(--em);font-style:italic;display:block}
+.lead{font-size:clamp(18px,4.4vw,21px);color:var(--sub);margin:16px 0 0;max-width:540px}
+h2{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-weight:600;font-size:clamp(32px,7.4vw,50px);line-height:1.04;letter-spacing:-.02em;margin:0}
+
+/* form */
+.form{margin-top:24px;max-width:500px}
+.row{display:flex;gap:8px;background:var(--card);border:1.5px solid var(--ink);border-radius:34px;padding:6px;box-shadow:0 8px 24px -12px rgba(47,44,54,.25)}
+.row input{flex:1;min-width:0;border:0;background:transparent;font:500 17px var(--fb);color:var(--ink);padding:0 14px;outline:none}
+.row input::placeholder{color:#9A93A1}
+.btn{border:0;cursor:pointer;font:700 16px var(--fb);background:var(--em);color:#fff;padding:0 22px;height:50px;border-radius:26px;white-space:nowrap;transition:background .15s,transform .1s}
+.btn:hover{background:var(--em-d)}.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.6;cursor:default}
+.fine{font-size:13.5px;color:var(--sub);margin:10px 4px 0}
+.fine a{color:var(--sub)}
+details.qs{margin-top:12px;font-size:15px}
+details.qs summary{cursor:pointer;color:var(--sub);list-style:none;font-weight:600}
+details.qs summary::-webkit-details-marker{display:none}
+details.qs summary span{font-family:var(--fc);font-size:21px;color:var(--em);font-weight:700}
+.q{margin-top:12px}
+.q p{margin:0 0 8px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:8px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px;font-weight:500}
+.chip input:checked+span{background:#FBE3D8;border-color:var(--em)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.msg{display:none;margin-top:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:1.5px solid var(--line)}
+.msg.on{display:block}
+.msg.ok{border-color:#A9C99E;background:#F1F7EC}
+.msg.err{border-color:#E9B4A2;background:#FCEEE8}
+.msg h3{margin:0 0 4px;font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:22px}
+.msg p{margin:0;color:var(--sub);font-size:15.5px}
+.share{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.share button{font:600 14.5px var(--fb);border:1.5px solid var(--ink);background:var(--card);border-radius:22px;padding:9px 16px;cursor:pointer}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+.stage .blob{position:absolute;left:50%;top:50%;width:min(92vw,520px);aspect-ratio:1/1.12;transform:translate(-50%,-48%);border-radius:50%;background:#F6C4AE;opacity:.32}
+.phone{position:relative;width:min(56vw,320px);border-radius:48px;background:var(--ink);padding:9px;box-shadow:0 34px 60px -24px rgba(47,44,54,.45)}
+.phone img{border-radius:40px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover}
+.phone::after{content:'';position:absolute;left:50%;top:18px;width:31%;height:24px;border-radius:14px;background:#111;transform:translateX(-50%)}
+.note{position:absolute;font-family:var(--fc);font-weight:700;font-size:clamp(17px,4.4vw,25px);line-height:1;color:var(--ink);max-width:21vw}
+@media (min-width:600px){.note{max-width:none}}
+.note.em{color:var(--em)}
+.note svg{position:absolute;overflow:visible}
+
+/* sections */
+section{padding:56px 0}
+.center{text-align:center}
+.sublead{color:var(--sub);font-size:18px;max-width:560px;margin:14px auto 0}
+.steps{display:grid;gap:16px;margin-top:34px}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.step svg{flex:none}
+.step h3{margin:0;font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:23px;font-weight:600;line-height:1.15}
+.step p{margin:6px 0 0;color:var(--sub);font-size:16px}
+.num{font-family:var(--fc);font-size:22px;color:var(--em)}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center}
+.duo .copy p{color:var(--sub);font-size:18px;margin:14px 0 0}
+.duo .copy ul{margin:18px 0 0;padding:0;list-style:none}
+.duo .copy li{display:flex;gap:12px;align-items:center;margin:10px 0;font-size:17px}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:#CFE3C2;border:1.5px solid var(--ink);display:grid;place-items:center}
+
+.sci{display:grid;gap:14px;margin-top:30px}
+.sci .card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px}
+.sci .card .fc{font-size:26px;line-height:1.1}
+.sci .card p{margin:8px 0 0;font-size:16px}
+.sci .card small{display:block;margin-top:10px;color:var(--sub);font-size:13px}
+.creds{margin-top:22px;display:grid;gap:10px}
+.cred{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;font-size:15.5px}
+.cred b{display:block}
+.cred span{color:var(--sub);font-size:14px}
+
+.faq{max-width:720px;margin:28px auto 0}
+.faq details{border-bottom:1.5px solid var(--line);padding:16px 2px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-family:var(--fh);font-size:24px;line-height:1;color:var(--em)}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin:10px 0 0;color:var(--sub)}
+
+.final{background:var(--ink);color:#fff;border-radius:34px;padding:44px 24px;text-align:center;margin:20px 0 10px}
+.final h2 em{color:#F6C4AE}
+.final .form{margin:24px auto 0}
+.final .row{border-color:var(--ink)}
+.final .fine,.final .fine a{color:#C9C3CF}
+.final .msg p{color:var(--sub)}
+.final .msg{color:var(--ink);text-align:left}
+.jars{display:flex;justify-content:center;gap:6px;margin-top:22px}
+
+footer{padding:30px 0 50px;color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center}
+footer a{color:var(--sub)}
+
+@media (min-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:30px 0 60px}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .phone{width:290px}
+ .stage{max-width:540px;margin:0 auto;width:100%}
+ .step{flex-direction:column}
+ .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px}
+ .duo.flip .stage{order:2}
+ .sci{grid-template-columns:repeat(3,1fr)}
+ .creds{grid-template-columns:repeat(2,1fr)}
+ section{padding:80px 0}
+}
+@media (prefers-reduced-motion:no-preference){
+ .rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+ .rise.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="h-peach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F6C4AE"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D9785C" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-blue" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#C8DCF1"/><line x1="1" y1="0" x2="1" y2="5" stroke="#6D9DD0" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-butter" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F8E7AA"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D6AE3C" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-lilac" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#DDD0EF"/><line x1="1" y1="0" x2="1" y2="5" stroke="#9A80CC" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-sage" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#CFE3C2"/><line x1="1" y1="0" x2="1" y2="5" stroke="#6FA368" stroke-width="2" opacity=".7"/></pattern>
+<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</defs></svg>
+
+<div class="wrap">
+<nav>
+ <a class="word" href="#top" aria-label="Bare Minimum home">bare minimum<i>.</i></a>
+ <a class="navbtn" href="#join">Join the waitlist</a>
+</nav>
+
+<header class="hero" id="top">
+ <div>
+  <span class="kicker"><b></b>Coming soon · early access</span>
+  <h1>The workout app for <em>people who hate working out.</em></h1>
+  <p class="lead">The least training that still builds muscle, made into a game you'll actually keep playing. Fill a jar for every muscle, every week.</p>
+  <div data-form></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="blob"></div>
+  <div class="phone"><img src="img/hub.webp" alt="" width="390" height="844" fetchpriority="high"></div>
+  <div class="note" style="left:0;top:24%">one jar for<br>each muscle</div>
+  <div class="note em" style="right:1%;top:18%">fill it,<br>lid on ✓</div>
+  <div class="note" style="right:0;bottom:22%">small<br>sessions<br>still count</div>
+ </div>
+</header>
+</div>
+
+<section id="how" style="background:rgba(255,253,248,.6);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)">
+ <div class="wrap">
+  <div class="center rise">
+   <div class="fc" style="font-size:26px;color:var(--em)">how it works</div>
+   <h2>Every hard set <em>drops a marble.</em></h2>
+   <p class="sublead">No complicated plans. No guesswork. Just a few hard sets for each muscle, and a jar that fills up as you go.</p>
+  </div>
+  <div class="steps">
+   <div class="step rise">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="url(#h-peach)"/><circle cx="32" cy="32" r="22" fill="none" stroke="#2F2C36" stroke-width="2.2"/><circle cx="24.5" cy="24.5" r="4.6" fill="#fff"/></svg>
+    <div><div class="num">1</div><h3>Do a hard set, drop a marble.</h3><p>Stop 1–2 reps short of failure. That's a hard set, and it drops a marble into that muscle's jar.</p></div>
+   </div>
+   <div class="step rise">
+    <svg width="64" height="76" viewBox="0 0 80 112" aria-hidden="true"><rect x="6" y="14" width="68" height="94" rx="18" fill="#FFFDF8"/><circle cx="27" cy="92" r="11" fill="url(#h-blue)" stroke="#2F2C36" stroke-width="1.6"/><circle cx="53" cy="92" r="11" fill="url(#h-blue)" stroke="#2F2C36" stroke-width="1.6"/><circle cx="40" cy="72" r="11" fill="url(#h-blue)" stroke="#2F2C36" stroke-width="1.6"/><path d="M6 20Q6 108 24 108H56Q74 108 74 20" fill="none" stroke="#2F2C36" stroke-width="3" filter="url(#wob)"/><rect x="2" y="7" width="76" height="13" rx="5" fill="url(#h-blue)" stroke="#2F2C36" stroke-width="2.4"/></svg>
+    <div><div class="num">2</div><h3>Fill a jar for every muscle.</h3><p>Seven jars: chest, back, shoulders, arms, core, legs, glutes. Fill them all and the lids go on. That's your week.</p></div>
+   </div>
+   <div class="step rise">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="none" stroke="#E9C85E" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="32" cy="34" r="20" fill="url(#h-butter)"/><circle cx="32" cy="34" r="20" fill="none" stroke="#D6AE3C" stroke-width="3"/><circle cx="25" cy="27" r="4.2" fill="#fff"/><path d="M48 9L50.6 15.4 57 18 50.6 20.6 48 27 45.4 20.6 39 18 45.4 15.4Z" fill="#D6AE3C" stroke="#2F2C36" stroke-width="1.3"/></svg>
+    <div><div class="num">3</div><h3>Beat last time and it shines.</h3><p>One more rep or a little more weight gets you a gold marble. That's getting stronger, made visible.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap duo">
+  <div class="stage rise" aria-hidden="true">
+   <div class="blob" style="background:#C8DCF1"></div>
+   <div class="phone"><img src="img/player.webp" alt="" width="390" height="844" loading="eager"></div>
+   <div class="note em" style="left:0;bottom:24%">beat last<br>time? it<br>shines ✦</div>
+  </div>
+  <div class="copy rise">
+   <div class="fc" style="font-size:26px;color:var(--em)">made for real life</div>
+   <h2>Bad day? <em>There's always a smaller version.</em></h2>
+   <p>Every session has a smaller version for days when life gets in the way. Small sessions still drop marbles, and a missed week is never punished.</p>
+   <ul>
+    <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F2C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Plans only with the kit you've got: gym, dumbbells, bands or just your body</li>
+    <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F2C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Each session is built from what your jars are still missing</li>
+    <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F2C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Tell it how a session felt, and your plan adjusts</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <div class="wrap duo flip">
+  <div class="stage rise" aria-hidden="true">
+   <div class="blob" style="background:#CFE3C2"></div>
+   <div class="phone"><img src="img/done.webp" alt="" width="390" height="844" loading="eager"></div>
+   <div class="note" style="right:0;top:20%">lids pop on<br>as they fill</div>
+  </div>
+  <div class="copy rise">
+   <div class="fc" style="font-size:26px;color:var(--em)">your week, done</div>
+   <h2>Every jar, lid on. <em>Onto the shelf.</em></h2>
+   <p>Each finished week becomes a jar on your shelf, kept for good. Gold rims mark the weeks you got stronger. It's a quiet, satisfying record of showing up.</p>
+  </div>
+ </div>
+</section>
+
+<section id="science" style="background:rgba(255,253,248,.6);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)">
+ <div class="wrap">
+  <div class="center rise">
+   <div class="fc" style="font-size:26px;color:var(--em)">the why</div>
+   <h2>Built by an <em>exercise scientist.</em></h2>
+   <p class="sublead">Not an influencer. Every rule in the app comes from published research on muscle.</p>
+  </div>
+  <div class="sci">
+   <div class="card rise"><div class="fc">Why so few sets?</div><p>When you're starting out, even fewer than 5 hard sets a week builds muscle.</p><small>Schoenfeld et al., 2017 · dose–response meta-analysis</small></div>
+   <div class="card rise"><div class="fc">Why stop 1–2 reps short?</div><p>Getting close to failure drives growth. Going all the way isn't needed, and it makes you more tired.</p><small>Refalo et al., 2023 · proximity-to-failure meta-analysis</small></div>
+   <div class="card rise"><div class="fc">Why do small sessions count?</div><p>How you spread your sets across the week matters far less than actually doing them.</p><small>Schoenfeld et al., 2019 · training frequency meta-analysis</small></div>
+  </div>
+  <div class="creds rise">
+   <div class="cred"><span class="tick" style="background:#F8E7AA">🔬</span><div><b>Skeletal muscle physiology</b><span>Finishing a PhD in how muscle grows</span></div></div>
+   <div class="cred"><span class="tick" style="background:#C8DCF1">📄</span><div><b>Published research</b><span>Peer-reviewed papers on muscle</span></div></div>
+   <div class="cred"><span class="tick" style="background:#CFE3C2">🏋️</span><div><b>BSc Exercise Science</b><span>The foundations</span></div></div>
+   <div class="cred"><span class="tick" style="background:#F6C4AE">🤝</span><div><b>Real-world coaching</b><span>The general public in gyms, and people living with disease</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center rise"><h2>Questions</h2></div>
+  <div class="faq">
+   <details><summary>Is it free?</summary><p>Joining the waitlist is free. We haven't set the app's price yet. Waitlist members will hear about it first, before launch, with no obligation to sign up.</p></details>
+   <details><summary>When can I use it?</summary><p>We're building it now. Waitlist members get first access, in small groups, so we can make it right.</p></details>
+   <details><summary>Do I need a gym?</summary><p>No. You tell it what you've got (a full gym, dumbbells, bands or just your body) and it only plans with that.</p></details>
+   <details><summary>Is it just for beginners?</summary><p>It's for anyone who wants results without overcomplicating it: beginners, people coming back after a break, and busy people who want the least that still works.</p></details>
+   <details><summary>What will you email me?</summary><p>Launch news, early access invites, and the odd short, science-backed tip. No spam. Unsubscribe in one click, any time.</p></details>
+   <details><summary>Is it safe for me?</summary><p>If you have a medical condition, an injury, or haven't exercised in a long time, check with a GP or physio before starting a new programme.</p></details>
+  </div>
+ </div>
+</section>
+
+<div class="wrap" id="join">
+ <div class="final rise">
+  <div class="fc" style="font-size:26px;color:#F6C4AE">early access</div>
+  <h2>Do the least <em>that still works.</em></h2>
+  <p style="color:#C9C3CF;margin:14px auto 0;max-width:460px">Join the waitlist and be first in when it launches. Free to join.</p>
+  <div data-form></div>
+  <div class="jars" aria-hidden="true" data-jars></div>
+ </div>
+ <footer>
+  <span><a class="word" href="#top" style="font-size:19px;color:var(--ink)">bare minimum<i>.</i></a> &nbsp;© 2026</span>
+  <span><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="../">Try the demo</a></span>
+ </footer>
+</div>
+
+<template id="tpl-form">
+ <form class="form" novalidate>
+  <label class="sr" for="">Email address</label>
+  <div class="row"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required><button class="btn" type="submit">Get early access</button></div>
+  <details class="qs"><summary>Help us build it: 2 quick questions <span>(optional)</span></summary>
+   <div class="q"><p>What kit do you have?</p><div class="chips">
+    <label class="chip"><input type="checkbox" name="kit" value="gym"><span>A gym</span></label>
+    <label class="chip"><input type="checkbox" name="kit" value="dumbbells"><span>Dumbbells</span></label>
+    <label class="chip"><input type="checkbox" name="kit" value="bands"><span>Bands</span></label>
+    <label class="chip"><input type="checkbox" name="kit" value="bodyweight"><span>Just my body</span></label></div></div>
+   <div class="q"><p>What's stopped you before?</p><div class="chips">
+    <label class="chip"><input type="checkbox" name="why" value="time"><span>No time</span></label>
+    <label class="chip"><input type="checkbox" name="why" value="boring"><span>Got bored</span></label>
+    <label class="chip"><input type="checkbox" name="why" value="confusing"><span>Didn't know what to do</span></label>
+    <label class="chip"><input type="checkbox" name="why" value="intimidating"><span>Gyms feel intimidating</span></label>
+    <label class="chip"><input type="checkbox" name="why" value="too-much"><span>Plans were too much</span></label></div></div>
+  </details>
+  <p class="fine">Free to join. We'll email you a link to confirm. No spam, unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+  <div class="msg" role="status" aria-live="polite"></div>
+ </form>
+</template>
+
+<script>
+/* ---------- forms ---------- */
+const tpl=document.getElementById('tpl-form');
+document.querySelectorAll('[data-form]').forEach((slot,i)=>{
+ const f=tpl.content.firstElementChild.cloneNode(true);
+ const id='email-'+i;f.querySelector('label.sr').htmlFor=id;f.querySelector('input[type=email]').id=id;
+ if(i>0)f.querySelector('details.qs').remove(); // keep the closing form simple
+ slot.replaceWith(f);
+});
+const show=(f,cls,html)=>{const m=f.querySelector('.msg');m.className='msg on '+cls;m.innerHTML=html;};
+document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=f.email.value.trim(),btn=f.querySelector('.btn');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){show(f,'err','<p>That email doesn\'t look quite right. Mind checking it?</p>');f.email.focus();return;}
+ const labels=[LABEL,...[...f.querySelectorAll('input[name=kit]:checked')].map(x=>'kit-'+x.value),...[...f.querySelectorAll('input[name=why]:checked')].map(x=>'why-'+x.value)];
+ const preview=new URLSearchParams(location.search).has('preview');
+ if(!GHOST_URL&&!preview){show(f,'err','<h3>Not open yet.</h3><p>Sign-ups aren\'t switched on yet. Check back very soon.</p>');return;}
+ btn.disabled=true;btn.textContent='Joining…';
+ try{
+  if(!preview){
+   let integrityToken;
+   try{const r=await fetch(GHOST_URL+'/members/api/integrity-token/');if(r.ok)integrityToken=await r.text();}catch(_){}
+   const r=await fetch(GHOST_URL+'/members/api/send-magic-link/',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email,emailType:'signup',labels,newsletters:[{name:NEWSLETTER}],...(integrityToken?{integrityToken}:{})})});
+   if(!r.ok)throw new Error('ghost '+r.status);
+  }
+  f.querySelector('.row').style.display='none';f.querySelector('details.qs')?.remove();f.querySelector('.fine').style.display='none';
+  show(f,'ok',`<h3>Nearly in. Check your inbox.</h3><p>We've sent a link to <b>${email.replace(/[<>&"]/g,'')}</b>. Tap it to confirm your place. (Check spam if it's not there.)</p>
+   <div class="share"><button type="button" data-share>Share with a friend</button></div>`);
+  f.querySelector('[data-share]').onclick=async()=>{const url=location.origin+location.pathname,text='The workout app for people who hate working out. Join the waitlist:';
+   if(navigator.share){try{await navigator.share({title:'Bare Minimum',text,url});}catch(_){}}
+   else{await navigator.clipboard?.writeText(url);f.querySelector('[data-share]').textContent='Link copied ✓';}};
+ }catch(err){
+  btn.disabled=false;btn.textContent='Get early access';
+  show(f,'err','<p>Something went wrong on our side. Please try again in a moment.</p>');
+ }
+}));
+
+/* ---------- closing jars ---------- */
+const cols=['peach','blue','butter','lilac','sage','peach','blue'];
+document.querySelector('[data-jars]').innerHTML=cols.map((c,i)=>`<svg width="36" height="50" viewBox="0 0 80 112"><rect x="6" y="14" width="68" height="94" rx="18" fill="#FFFDF8" opacity=".9"/>
+ <circle cx="27" cy="92" r="11" fill="url(#h-${c})" stroke="#2F2C36" stroke-width="1.6"/><circle cx="53" cy="92" r="11" fill="url(#h-${c})" stroke="#2F2C36" stroke-width="1.6"/><circle cx="40" cy="72" r="11" fill="url(#h-${c})" stroke="${i%3?'#2F2C36':'#D6AE3C'}" stroke-width="${i%3?1.6:2.6}"/>
+ <path d="M6 20Q6 108 24 108H56Q74 108 74 20" fill="none" stroke="#FBF6EC" stroke-width="3.2"/><rect x="2" y="7" width="76" height="13" rx="5" fill="url(#h-${c})" stroke="#FBF6EC" stroke-width="2.4"/></svg>`).join('');
+
+/* ---------- gentle reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
