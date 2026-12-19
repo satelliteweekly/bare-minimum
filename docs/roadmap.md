@@ -10,7 +10,7 @@
    - **To do (George):**
      - ~~Set `GHOST_URL` and `NEWSLETTER`~~ Done 19 Dec: `https://www.joinbareminimum.com` (the Ghost site's custom domain; `satellite-weekly.ghost.io` redirects there, and browsers block the redirect) and "Bare Minimum waitlist". Checked from Claude's session: Ghost accepts cross-site requests, and a dry run with an invalid email got Ghost's normal validation error. Adding `?preview` to the URL fakes a successful sign-up for testing.
      - Test one real sign-up end to end: the confirm email arrives, and the member appears in Ghost with the right labels.
-     - Fill in the highlighted bits of `privacy.html`.
+     - Privacy: the waitlist links to the existing Ghost privacy page (joinbareminimum.com/privacy). The draft `privacy.html` was removed. George to add 2 lines to the Ghost page: the optional sign-up questions, and that the sign-up page is hosted on GitHub Pages.
    - The form posts to Ghost's members API with double opt-in. It labels members `bare-minimum-waitlist`, plus optional `kit-*` and `why-*` labels from the 2 questions.
    - No trackers or Google Fonts are loaded (fonts are self-hosted), so no cookie banner is needed yet. Adding the Meta or TikTok pixel means adding a consent banner and updating the privacy page first.
    - Original brief:
