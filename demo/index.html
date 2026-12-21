@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bare Minimum">
+<meta name="theme-color" content="#FBF6EC">
+<title>Bare Minimum</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Inter+Tight:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EC;--ink:#2F2C36;--sub:#5F5967;--card:#FFFDF8;--line:#E3DACB;--em:#D9785C;--gold:#D6AE3C;--sage:#4F8A49;
+--fh:'Fraunces',Georgia,serif;--fb:'Inter Tight',system-ui,sans-serif;--fc:'Caveat',cursive;
+--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--fb);overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+#app{position:fixed;inset:0;max-width:440px;margin:0 auto;overflow:hidden;background:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (min-width:600px){body{background:#E7DFD2}#app{width:390px;height:844px;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);border-radius:46px;box-shadow:0 30px 80px rgba(47,44,54,.25),0 0 0 10px #2F2C36}}
+.fh{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144}
+.fc{font-family:var(--fc)}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(var(--top) + 18px) 20px calc(108px + var(--bot));-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.nonav{padding-bottom:calc(28px + var(--bot))}
+.enter{animation:enter .42s cubic-bezier(.2,.8,.2,1) both}
+.enter-back{animation:enterback .42s cubic-bezier(.2,.8,.2,1) both}
+.leave{animation:leave .3s ease both;pointer-events:none}
+@keyframes enter{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes enterback{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:scale(.98)}}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.word{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:22px;font-weight:600;font-style:italic;letter-spacing:-.01em}
+.word i{color:var(--em);font-style:normal}
+.tag{font-family:var(--fc);font-size:20px;font-weight:600;color:var(--sub)}
+h1{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:32px;line-height:1.05;font-weight:600;margin:18px 0 0;letter-spacing:-.01em}
+.lead{margin:6px 0 0;font-size:15px;line-height:1.42;color:var(--sub)}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:14px 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:28px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700;transition:transform .12s}
+.btn.em{background:var(--em);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn:active,.press:active{transform:scale(.97)}
+.link{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:10px 0;display:inline-block}
+.iconbtn{width:42px;height:42px;border-radius:21px;border:1.5px solid var(--ink);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+/* jars */
+.jars{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 6px;margin-top:22px}
+.jarbox{width:calc(25% - 5px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.jarbox svg{width:100%;height:auto;overflow:visible}
+.jarbox b{font-size:13px;margin-top:4px}
+.jarbox span{font-size:11.5px;color:var(--sub);margin-top:1px}
+.jarbox.done span{color:var(--sage);font-weight:600}
+.lid{transform-box:fill-box;transform-origin:center}
+.lid.pop{animation:lidpop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lidpop{0%{opacity:0;transform:translateY(-26px) rotate(-14deg)}60%{opacity:1;transform:translateY(3px) rotate(3deg)}100%{transform:none}}
+.mb.drop{animation:drop .6s cubic-bezier(.25,1.4,.5,1) both}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}40%{opacity:1}100%{transform:none}}
+.mb{transform-box:fill-box;transform-origin:center}
+.shine{animation:shine 1.6s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:.75}50%{opacity:1}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.15) rotate(20deg)}}
+.legend{display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:calc(80px + var(--bot));padding:0 8px var(--bot);background:var(--bg);border-top:1.5px solid var(--line);display:flex;align-items:flex-start;z-index:30;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#nav.hide{transform:translateY(calc(100% + 48px))}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font-size:11px;font-weight:500;color:var(--sub)}
+#nav button.on{color:var(--ink);font-weight:700}
+#nav .home{flex:1;display:flex;justify-content:center}
+#nav .home button{width:64px;height:64px;margin-top:-22px;border-radius:32px;background:var(--ink);color:var(--bg);padding:0;justify-content:center;box-shadow:0 8px 20px rgba(47,44,54,.25);flex:none}
+/* sheet */
+#back{position:absolute;inset:0;background:rgba(47,44,54,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+#back.on{opacity:1;pointer-events:auto}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;border-top:1.5px solid var(--ink);padding:12px 20px calc(26px + var(--bot));z-index:41;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.85,.2,1)}
+#sheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:#D8CFBF;margin:0 auto 14px}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:60}
+.fly{position:absolute;left:0;top:0;width:30px;height:30px;will-change:transform}
+/* lists & options */
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 14px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card);margin-top:10px;transition:transform .12s,background .2s}
+.opt.on{background:#FBE3D8}
+.opt .t{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.opt .s{font-size:12.5px;color:var(--sub);margin-top:2px}
+.pill{font-family:var(--fb);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.seg{display:flex;padding:4px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);margin-top:16px}
+.seg button{flex:1;height:40px;border-radius:999px;font-size:13px;font-weight:700;transition:background .25s,color .25s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1.5px dashed var(--line)}
+.ex .n{font-size:15.5px;font-weight:700}
+.ex .d{font-size:12.5px;color:var(--sub);margin-top:2px}
+.dots{display:flex;gap:5px}
+.chip{border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;background:var(--card);transition:background .2s,color .2s}
+.chip.on{background:var(--ink);color:var(--bg)}
+/* player */
+.prog{display:flex;gap:4px;flex:1}
+.prog span{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.prog span.done{background:var(--ink)}
+.prog span.cur{background:var(--em)}
+.strip{display:flex;justify-content:space-between;margin-top:16px;padding:8px 6px 4px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.strip .sj{width:13%;display:flex;flex-direction:column;align-items:center;font-size:9.5px;font-weight:600;color:var(--sub);transition:transform .3s}
+.strip .sj.tgt{color:var(--ink);transform:translateY(-3px)}
+.strip .sj svg{width:100%;height:auto;overflow:visible}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:22px;border:1.5px solid var(--ink);background:var(--card)}
+.stepper button{width:50px;height:50px;border-radius:25px;border:1.5px solid var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.stepper .v{text-align:center}
+.stepper .v b{font-family:var(--fh);font-variation-settings:'SOFT' 100,'opsz' 144;font-size:42px;line-height:1;font-weight:600;display:block}
+.stepper .v small{font-size:12px;color:var(--sub)}
+.bump{animation:bump .3s ease}
+@keyframes bump{50%{transform:scale(1.15)}}
+.preview{display:flex;align-items:center;gap:14px;margin-top:14px}
+.preview svg{width:64px;height:64px;overflow:visible;flex:none}
+.sparkle{position:absolute;width:8px;height:8px;border-radius:4px;background:var(--gold);pointer-events:none}
+.fadeup{animation:fadeup .5s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.toast{position:absolute;left:50%;top:calc(var(--top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:70;animation:toast 2.2s ease both;white-space:nowrap}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.wdots{display:flex;gap:5px}
+.wdots span{height:8px;width:8px;border-radius:4px;background:var(--line);transition:all .3s}
+.wdots span.on{background:var(--ink)}
+.wdots span.cur{width:22px}
+.sense{margin-top:14px;padding:16px;border-radius:22px;background:#F8E7AA;border:1.5px solid var(--ink);animation:fadeup .45s ease both}
+.input{width:100%;height:54px;border-radius:16px;border:1.5px solid var(--ink);background:var(--card);padding:0 16px;font:inherit;font-size:18px;color:var(--ink);outline:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.kit{height:142px;border-radius:22px;border:1.5px solid var(--ink);background:var(--card);padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+.kit .ic{width:46px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink)}
+.kit b{font-size:15.5px;display:block}.kit small{font-size:12px;color:var(--sub)}
+.shelfwrap{margin-top:20px}
+.science{margin-top:12px}
+.science .fc{font-size:22px;font-weight:700;line-height:1}
+.science p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.science small{display:block;margin-top:6px;font-size:11.5px;color:var(--sub)}
+.spin{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="cr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.8 1.55" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<pattern id="h-peach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F6C4AE"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D9785C" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-blue" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#C8DCF1"/><line x1="1" y1="0" x2="1" y2="5" stroke="#6D9DD0" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-butter" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#F8E7AA"/><line x1="1" y1="0" x2="1" y2="5" stroke="#D6AE3C" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-lilac" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#DDD0EF"/><line x1="1" y1="0" x2="1" y2="5" stroke="#9A80CC" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-sage" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#CFE3C2"/><line x1="1" y1="0" x2="1" y2="5" stroke="#6FA368" stroke-width="2" opacity=".7"/></pattern>
+<pattern id="h-glow" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="1" y1="0" x2="1" y2="5" stroke="#E9C85E" stroke-width="2" opacity=".75"/></pattern>
+</defs>
+</svg>
+<div id="app">
+  <div id="screens"></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div id="back"></div>
+  <div id="sheet" role="dialog" aria-modal="true"></div>
+  <div id="fx"></div>
+</div>
+<script>
+'use strict';
+/* ---------- data ---------- */
+const M=[
+ {k:'chest',n:'Chest',c:'peach'},{k:'back',n:'Back',c:'blue'},{k:'shoulders',n:'Shoulders',c:'butter'},{k:'arms',n:'Arms',c:'lilac'},
+ {k:'core',n:'Core',c:'sage'},{k:'legs',n:'Legs',c:'peach'},{k:'glutes',n:'Glutes',c:'blue'}];
+const MI=Object.fromEntries(M.map(m=>[m.k,m]));
+const EX={
+ squat:{n:'Goblet squat',m:'legs',kg:12,reps:11,cue:'hold it at your chest',art:'db'},
+ row:{n:'Dumbbell row',m:'back',kg:14,reps:10,cue:'pull to your hip',art:'db'},
+ press:{n:'Overhead press',m:'shoulders',kg:8,reps:9,cue:'ribs down, press up',art:'db'},
+ bridge:{n:'Glute bridge',m:'glutes',kg:18,reps:15,cue:'squeeze at the top',art:'db'},
+ plank:{n:'Plank',m:'core',sec:40,cue:'long body, slow breaths',art:'mat'},
+ pushup:{n:'Push-up',m:'chest',reps:15,cue:'chest to the floor',art:'mat'}};
+const MODES={
+ full:{t:'Full',min:24,why:'Built from what your jars are missing. Finishes your whole week.',q:[['squat',1],['row',1],['press',2],['bridge',2],['plank',3]]},
+ short:{t:'Short',min:14,why:'The big movers only. Core can wait for next time.',q:[['squat',1],['row',1],['press',2],['bridge',2]]},
+ bare:{t:'Bare min',min:7,why:'One set of three big moves. Small marbles, still in the jar.',q:[['squat',1],['row',1],['press',1]]}};
+const START={chest:'nsnn',back:'nmn',shoulders:'nn',arms:'nnsn',core:'n',legs:'snn',glutes:'nn'};
+const SETS={chest:['Push-up · Tue · 14 reps','Floor press · Tue · 12 kg × 10','Push-up · Thu · 15 reps','Floor press · Thu · 12 kg × 10'],
+ back:['Dumbbell row · Tue · 14 kg × 10','Band pull · Thu · 7-min day','Dumbbell row · Thu · 14 kg × 9'],shoulders:['Overhead press · Tue · 8 kg × 9','Lateral raise · Thu · 4 kg × 12'],
+ arms:['Curl · Tue · 8 kg × 10','Dip · Tue · 8 reps','Curl · Thu · 8 kg × 11','Dip · Thu · 8 reps'],core:['Plank · Tue · 40 s'],
+ legs:['Goblet squat · Tue · 12 kg × 11','Lunge · Tue · 10 each','Goblet squat · Thu · 12 kg × 10'],glutes:['Glute bridge · Tue · 18 kg × 15','Glute bridge · Thu · 18 kg × 14']};
+let S;
+function fresh(){return {name:'Sam',week:Object.fromEntries(Object.entries(START).map(([k,v])=>[k,v.split('')])),mode:'full',queue:[],qi:0,cur:null,logged:[],pre:null,
+ shelved:false,shinyToday:0,sound:true,goal:['stronger','stick'],kit:['db','body'],time:20,days:2};}
+S=fresh();
+/* ---------- sound + haptics ---------- */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t0,d,g,type='sine'){const a=ac();if(!a||!S.sound)return;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);
+ v.gain.setValueAtTime(0,a.currentTime+t0);v.gain.linearRampToValueAtTime(g,a.currentTime+t0+.005);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(v).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05);}
+function clink(p=1){const b=2400*p*(0.96+Math.random()*.08);tone(b,0,.18,.16);tone(b*1.52,0,.12,.07);tone(b*2.4,0,.06,.04);tone(b*.98,.07,.12,.06);buzz(8);}
+function chime(){[1318,1660,1976,2637].forEach((f,i)=>tone(f,i*.07,.5,.09,'triangle'));buzz([10,30,10]);}
+function pop(){tone(340,0,.09,.22,'triangle');tone(170,.01,.14,.18);tone(2200,0,.03,.05);buzz(14);}
+function tick(){tone(1200,0,.03,.05,'square');buzz(4);}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
+/* ---------- drawing ---------- */
+const ICONS={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',cal:'<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+ shelf:'<path d="M3 19h18M3 11h18"/><path d="M6 11V6h3v5M14 11V7h4v4M6 19v-5h4v5M15 19v-4h3v4"/>',book:'<path d="M5 5.5h5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H5z"/><path d="M19 5.5h-5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h5z"/>',
+ user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',play:'<path d="M8 5.5v13l10-6.5z"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ db:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',band:'<path d="M5 18c0-8 14-8 14 0"/><path d="M5 18h2M17 18h2"/>',gym:'<path d="M3 20h18"/><path d="M5 20V9l7-4 7 4v11"/><path d="M9 20v-5h6v5"/>',
+ body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 11h8M9 21l3-6 3 6"/>',bolt:'<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>',heart:'<path d="M12 19s-7-4.4-7-9.3A3.8 3.8 0 0 1 12 7.6a3.8 3.8 0 0 1 7 2.1C19 14.6 12 19 12 19z"/>',
+ sound:'<path d="M5 10v4h3l4 3V7L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>'};
+const I=(n,s=22,w=1.9)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+function marble(x,y,r,col,kind='n',cls=''){
+ let o=`<g class="mb ${cls}">`;
+ if(kind==='s')o+=`<circle class="shine" cx="${x}" cy="${y}" r="${r*1.45}" fill="url(#h-glow)"/>`;
+ const R=kind==='m'?r*.64:r;
+ o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="url(#h-${col})"/><circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${kind==='s'?'#D6AE3C':'#2F2C36'}" stroke-width="${kind==='s'?2.2:1.5}"/>`;
+ o+=`<circle cx="${x-R*.34}" cy="${y-R*.34}" r="${Math.max(1.4,R*.22)}" fill="#fff" opacity=".95"/>`;
+ if(kind==='s'){const sx=x+R*.78,sy=y-R*.82,k=Math.max(4,R*.46);o+=`<path class="twinkle" d="M${sx} ${sy-k}L${sx+k*.28} ${sy-k*.28}L${sx+k} ${sy}L${sx+k*.28} ${sy+k*.28}L${sx} ${sy+k}L${sx-k*.28} ${sy+k*.28}L${sx-k} ${sy}L${sx-k*.28} ${sy-k*.28}Z" fill="#D6AE3C" stroke="#2F2C36" stroke-width=".9"/>`;}
+ return o+'</g>';}
+const MP=i=>{const row=Math.floor(i/2),c=i%2;return [40+(c?12.5:-12.5)+(row%2?2.5:-1.5),110-11-row*19-c*3];};
+function jarSVG(k,list,opt={}){
+ const col=MI[k].c,full=list.length>=4;let o=`<svg viewBox="0 0 80 128" aria-hidden="true">`;
+ o+=`<rect x="6" y="14" width="68" height="100" rx="20" fill="#FFFDF8" opacity=".75"/>`;
+ list.forEach((kind,i)=>{const [x,y]=MP(i);o+=marble(x,y,11,col,kind,(opt.dropFrom!=null&&i>=opt.dropFrom)?'drop':'');});
+ o+=`<path d="M1 ${110-2*19-6}H79" stroke="#D9785C" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+ o+=`<path d="M6 20Q6 114 26 114H54Q74 114 74 20" fill="none" stroke="#2F2C36" stroke-width="2.4" filter="url(#wob)"/>`;
+ if(full||opt.lid)o+=`<rect class="lid ${opt.popLid?'pop':''}" x="2" y="7" width="76" height="13" rx="5" fill="url(#h-${col})" stroke="#2F2C36" stroke-width="2"/>`;
+ else o+=`<path d="M3 20H77" stroke="#2F2C36" stroke-width="2.4" filter="url(#wob)"/>`;
+ return o+'</svg>';}
+function totals(w){let t=0,s=0;for(const k in w){t+=Math.min(w[k].length,99);s+=w[k].filter(x=>x==='s').length;}return {t,s};}
+function filled(w){let t=0;for(const k in w)t+=Math.min(w[k].length,4);return t;}
+function jarsHTML(w,opts={}){return `<div class="jars">${M.map(m=>{const l=w[m.k],d=l.length>=4;
+ return `<button class="jarbox press ${d?'done':''}" data-jar="${m.k}" aria-label="${m.n}: ${l.length} of 4 marbles">${jarSVG(m.k,l,opts[m.k]||{})}<b>${m.n}</b><span>${d?'lid on ✓':(4-l.length)+' to go'}</span></button>`;}).join('')}</div>`;}
+function legend(){return `<div class="legend"><span><svg viewBox="0 0 30 30" width="22" height="22" style="overflow:visible">${marble(15,15,9,'peach')}</svg>a hard set</span><span><svg viewBox="0 0 30 30" width="22" height="22" style="overflow:visible">${marble(15,15,9,'peach','m')}</svg>bare-minimum set</span><span><svg viewBox="0 0 30 30" width="22" height="22" style="overflow:visible">${marble(15,15,9,'peach','s')}</svg>beat last time</span></div>`;}
+/* ---------- shell ---------- */
+const $=s=>document.querySelector(s);
+let cur=null,stack=[];
+function go(name,dir='fwd',arg){const old=$('#screens').firstElementChild;const el=document.createElement('section');el.className='screen '+(dir==='back'?'enter-back':'enter');
+ const def=SCREENS[name];el.innerHTML=def.html(arg);if(def.nonav)el.classList.add('nonav');
+ $('#screens').appendChild(el);if(old){old.classList.add('leave');setTimeout(()=>old.remove(),300);} cur=name;el.scrollTop=0;
+ navRender(def.tab,def.nonav);def.init&&def.init(el,arg);}
+function navRender(tab,hide){const n=$('#nav');n.classList.toggle('hide',!!hide);
+ const b=(k,ic,l)=>`<button class="${tab===k?'on':''}" data-go="${k}" aria-label="${l}">${I(ic,22)}<span>${l}</span></button>`;
+ n.innerHTML=b('plan','cal','Plan')+b('shelf','shelf','Shelf')+`<div class="home"><button data-go="hub" aria-label="Home">${I('home',27,2.1)}</button></div>`+b('learn','book','Learn')+b('us','user','Us');}
+document.addEventListener('click',e=>{ac();const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go;tick();go(t==='plan'?'session':t);} });
+function sheet(html,init){const sh=$('#sheet');sh.innerHTML='<div class="grab"></div>'+html;$('#back').classList.add('on');requestAnimationFrame(()=>sh.classList.add('on'));init&&init(sh);}
+function closeSheet(){$('#sheet').classList.remove('on');$('#back').classList.remove('on');}
+$('#back').addEventListener('click',closeSheet);
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#app').appendChild(d);setTimeout(()=>d.remove(),2300);}
+function sparkles(x,y,n=10){const fx=$('#fx'),r=fx.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('span');s.className='sparkle';s.style.left=(x-r.left)+'px';s.style.top=(y-r.top)+'px';fx.appendChild(s);
+ const a=Math.random()*Math.PI*2,d=26+Math.random()*34;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d-4}px,${Math.sin(a)*d-4}px) scale(.2)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove();}}
+/* ---------- screens ---------- */
+const SCREENS={};
+/* HUB */
+SCREENS.hub={tab:'hub',html(){const {t}=totals(S.week),f=filled(S.week),left=28-f,day=S.shelved?'week 7 · monday':'week 6 · thursday';
+ const h=S.shelved?`<h1>Fresh jars.</h1><p class="lead">Week 6 is on the shelf. New week, same minimum: 28 marbles.</p>`:
+  (left<=0?`<h1>Every jar, lid on.</h1><p class="lead">That's your week done, ${S.name}. Anything extra is a bonus.</p>`:`<h1>${t} marbles in.</h1><p class="lead">${left} to go. Today's session fills every jar.</p>`);
+ const next=S.shelved?{a:'Session A · Tue',b:'+14 marbles'}:{a:'Today · Session B',b:`+${left} marbles · fills every jar`};
+ return `<div class="top"><div class="word" data-reset>bare minimum<i>.</i></div><div class="tag">${day}</div></div>${h}
+ ${jarsHTML(S.week)}${legend()}
+ <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="label">${next.a.split(' · ')[0]}</div><div class="fh" style="font-size:20px;font-weight:600;margin-top:1px">${next.a.split(' · ')[1]} · ${MODES.full.min} min</div><div style="font-size:12.5px;color:var(--sub);margin-top:2px">${next.b}</div></div>
+ <button class="press" data-start style="width:52px;height:52px;border-radius:26px;background:var(--em);color:#fff;display:flex;align-items:center;justify-content:center" aria-label="Start session">${I('play',22)}</button></div>
+ <button class="link" data-short>Short on time? Small marbles still count</button></div>`;},
+ init(el){el.querySelectorAll('[data-jar]').forEach(b=>b.onclick=()=>{tick();jarSheet(b.dataset.jar);});
+  el.querySelector('[data-start]').onclick=()=>{tick();go('session');};el.querySelector('[data-short]').onclick=()=>{tick();shortSheet();};
+  let pt;const w=el.querySelector('[data-reset]');w.addEventListener('pointerdown',()=>pt=setTimeout(()=>{S=fresh();toast('Demo reset');go('hub');},900));['pointerup','pointerleave'].forEach(ev=>w.addEventListener(ev,()=>clearTimeout(pt)));}};
+function jarSheet(k){const m=MI[k],l=S.week[k];
+ const big=`<svg viewBox="0 0 80 128" style="width:150px;height:auto;overflow:visible;display:block;margin:6px auto 0" aria-hidden="true">${jarSVG(k,l).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+ const rows=(SETS[k]||[]).slice(0,l.length).map((s,i)=>`<div class="ex"><svg viewBox="0 0 30 30" width="28" height="28" style="overflow:visible;flex:none">${marble(15,15,10,m.c,l[i]||'n')}</svg><div style="flex:1"><div class="n" style="font-size:14.5px">${s.split(' · ')[0]}</div><div class="d">${s.split(' · ').slice(1).join(' · ')}</div></div>${l[i]==='s'?'<span style="font-size:12px;font-weight:700;color:var(--gold)">shiny</span>':(l[i]==='m'?'<span style="font-size:12px;color:var(--sub)">small</span>':'')}</div>`).join('');
+ const extra=l.length>(SETS[k]||[]).length?`<div class="ex"><svg viewBox="0 0 30 30" width="28" height="28" style="overflow:visible;flex:none">${marble(15,15,10,m.c,'s')}</svg><div style="flex:1"><div class="n" style="font-size:14.5px">Today's session</div><div class="d">${l.length-(SETS[k]||[]).length} more marble${l.length-(SETS[k]||[]).length>1?'s':''}</div></div></div>`:'';
+ sheet(`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="fh" style="margin:0;font-size:28px;font-weight:600">${m.n} jar</h2><button class="iconbtn" data-close aria-label="Close">${I('x',18,2.2)}</button></div>
+ <p class="lead">${l.length>=4?'Lid on. Anything extra is a bonus.':`${l.length} of 4. ${4-l.length} more to the line.`}</p>${big}<div style="margin-top:8px">${rows}${extra}</div>
+ <p class="fc" style="font-size:20px;color:var(--em);margin:12px 0 0">Why 4? Even fewer than 5 hard sets a week builds muscle when you're starting out.</p>`,
+ sh=>sh.querySelector('[data-close]').onclick=closeSheet);}
+function shortSheet(){const o=(mode,t,s,mb,tag='')=>`<button class="opt press" data-mode="${mode}"><svg viewBox="0 0 60 30" width="56" height="28" style="overflow:visible;flex:none">${mb}</svg><div style="flex:1"><div class="t">${t}${tag}</div><div class="s">${s}</div></div></button>`;
+ sheet(`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="fh" style="margin:0;font-size:28px;font-weight:600">Short on time?</h2><button class="iconbtn" data-close aria-label="Close">${I('x',18,2.2)}</button></div><p class="lead">Pick what fits today. Every option drops marbles in your jars.</p>
+ ${o('bare','7 min · bare minimum','1 set of 3 big moves · 3 small marbles',marble(12,15,6,'peach','m')+marble(30,15,6,'blue','m')+marble(48,15,6,'butter','m'),' <span class="pill">best pick</span>')}
+ ${o('short','14 min · big muscles','6 sets · 6 full marbles',marble(10,15,8,'peach')+marble(30,15,8,'blue')+marble(50,15,8,'butter'))}
+ ${o('one','1 set, right now','2 minutes · 1 marble, streak safe',marble(30,15,8,'sage'))}
+ <button class="link" data-tomorrow style="display:block;margin:12px auto 0">Move it to tomorrow instead</button>
+ <p class="fc" style="font-size:22px;text-align:center;margin:6px 0 0">A small session today beats a perfect one that never happens.</p>`,
+ sh=>{sh.querySelector('[data-close]').onclick=closeSheet;sh.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{tick();const md=b.dataset.mode;closeSheet();if(md==='one'){S.mode='bare';startSession([['squat',1]]);}else{S.mode=md;setTimeout(()=>go('session'),180);}});
+  sh.querySelector('[data-tomorrow]').onclick=()=>{closeSheet();toast('Moved to Friday. No guilt.');};});}
+/* SESSION overview */
+SCREENS.session={tab:'plan',html(){const md=MODES[S.mode];
+ const rows=md.q.map(([e,n])=>{const x=EX[e],m=MI[x.m],small=S.mode==='bare';const mb=Array.from({length:n},(_,i)=>marble(10+i*17,14,small?6:7,m.c,small?'m':'n')).join('');
+  return `<div class="ex"><div style="flex:1"><div class="n">${x.n}</div><div class="d">${n} set${n>1?'s':''} · last time ${x.sec?x.sec+' s':(x.kg?x.kg+' kg × ':'')+(x.reps||'')}</div></div><div style="text-align:right"><svg viewBox="0 0 ${n*17+6} 28" width="${n*17+6}" height="28" style="overflow:visible">${mb}</svg><div style="font-size:11px;color:var(--sub)">→ ${m.n}</div></div></div>`;}).join('');
+ return `<div class="top"><button class="iconbtn" data-go="hub" aria-label="Back">${I('back',20,2.2)}</button><div class="tag">thursday · dumbbells</div></div>
+ <h1>Session B</h1><p class="lead">${md.why}</p>
+ <div class="seg" role="group" aria-label="How long have you got">${Object.entries(MODES).map(([k,v])=>`<button class="${k===S.mode?'on':''}" data-m="${k}">${v.t} · ${v.min}</button>`).join('')}</div>
+ <div style="margin-top:10px">${rows}</div>
+ <p style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 0"><span class="fc" style="font-size:22px;font-weight:700;line-height:1">tip</span><span style="font-size:13.5px;line-height:1.45;color:var(--sub)">Stop each set with 1–2 reps left in the tank. Beat last time and the marble shines.</span></p>
+ <button class="btn em press" data-go-start style="margin-top:18px">${I('play',18)} Start · ${md.min} min</button>`;},
+ init(el){el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tick();S.mode=b.dataset.m;go('session','none');});el.querySelector('[data-go-start]').onclick=()=>{tick();startSession(MODES[S.mode].q);};}};
+SCREENS.session.html.bind(SCREENS.session);
+function startSession(q){S.queue=[];q.forEach(([e,n])=>{for(let i=1;i<=n;i++)S.queue.push({e,set:i,of:n});});S.qi=0;S.logged=[];S.pre=JSON.parse(JSON.stringify(S.week));S.shinyToday=0;
+ S.live=JSON.parse(JSON.stringify(S.week));go('player');}
+/* PLAYER */
+function stripHTML(tgt){return `<div class="strip" aria-label="Your jars this week">${M.map(m=>`<div class="sj ${m.k===tgt?'tgt':''}" data-sj="${m.k}">${jarSVG(m.k,S.live[m.k])}<span>${m.n.slice(0,5)}</span></div>`).join('')}</div>`;}
+SCREENS.player={tab:null,nonav:true,html(){const it=S.queue[S.qi],x=EX[it.e];S.cur={reps:x.reps,kg:x.kg,sec:x.sec};
+ const segs=S.queue.map((_,i)=>`<span class="${i<S.qi?'done':(i===S.qi?'cur':'')}"></span>`).join('');
+ const art=x.art==='db'?`<g fill="#FFFDF8" stroke="#2F2C36" stroke-width="3" stroke-linejoin="round" filter="url(#wob)"><rect x="150" y="34" width="58" height="32" rx="12"/><rect x="150" y="118" width="58" height="32" rx="12"/><rect x="168" y="62" width="22" height="60" rx="6" fill="url(#h-blue)"/></g>`
+  :`<g stroke="#2F2C36" stroke-width="3" fill="url(#h-sage)" filter="url(#wob)"><rect x="70" y="112" width="220" height="26" rx="13"/></g><g fill="none" stroke="#2F2C36" stroke-width="3" stroke-linecap="round" filter="url(#wob)"><circle cx="110" cy="84" r="13" fill="#FFFDF8"/><path d="M124 92 L250 104 M150 95 L140 112 M240 103 L252 112"/></g>`;
+ return `<div class="top" style="gap:12px"><button class="iconbtn" data-quit aria-label="Leave session">${I('x',18,2.2)}</button><div class="prog">${segs}</div><b style="font-size:13px">${S.qi+1} of ${S.queue.length}</b></div>
+ ${stripHTML(x.m)}
+ <div style="position:relative;margin-top:14px;height:150px;border-radius:24px;background:#FBF0E6;border:1.5px solid var(--line);overflow:hidden">
+  <svg viewBox="0 0 358 184" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><ellipse cx="179" cy="92" rx="118" ry="72" fill="url(#h-peach)" filter="url(#cr)" opacity=".8"/>${art}</svg>
+  <span class="fc" style="position:absolute;right:14px;top:10px;font-size:19px;font-weight:700">${x.cue}</span></div>
+ <h1 style="margin-top:14px">${x.n}</h1><p class="lead" style="margin-top:4px">Set ${it.set} of ${it.of} · last time <b style="color:var(--ink)">${x.sec?x.sec+' s':(x.kg?x.kg+' kg × ':'')+(x.reps||'')}</b></p>
+ <div class="stepper" style="margin-top:14px"><button class="press" data-d="-1" aria-label="Less">${I('minus',20,2.4)}</button><div class="v"><b data-val>${x.sec?x.sec:x.reps}</b><small>${x.sec?'seconds':'reps'+(x.kg?' at '+x.kg+' kg':'')}</small></div><button class="press" data-d="1" aria-label="More">${I('plus',20,2.4)}</button></div>
+ ${x.kg?`<div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><button class="chip press" data-kg="-2">− 2 kg</button><button class="chip press" data-kg="2">+ 2 kg</button></div>`:''}
+ <div class="preview"><svg viewBox="0 0 64 64" data-prev></svg><div style="font-size:14px;line-height:1.4" data-prevtxt></div></div>
+ <button class="btn press" data-log style="margin-top:14px">Log set · drop it in</button>
+ <button class="link" data-stop style="display:block;margin:4px auto 0">Need to stop? What you've done already counts.</button>`;},
+ init(el){const it=S.queue[S.qi],x=EX[it.e];
+  const kind=()=>{if(S.mode==='bare')return 'm';const c=S.cur;if(x.sec)return c.sec>x.sec?'s':'n';return (c.reps>x.reps||(c.kg||0)>(x.kg||0))?'s':'n';};
+  let last='';
+  const upd=()=>{const k=kind();el.querySelector('[data-prev]').innerHTML=marble(32,32,20,MI[x.m].c,k);
+   el.querySelector('[data-prevtxt]').innerHTML=k==='s'?`<b>Shiny marble.</b> <span style="color:var(--sub)">You're beating last time.</span>`:(k==='m'?`<b>Small marble.</b> <span style="color:var(--sub)">Bare-minimum set, still counts.</span>`:`<b>Match it</b> <span style="color:var(--sub)">for a marble. Beat it and it shines.</span>`);
+   el.querySelector('[data-val]').textContent=x.sec?S.cur.sec:S.cur.reps;const sm=el.querySelector('.stepper small');if(x.kg)sm.textContent='reps at '+S.cur.kg+' kg';
+   if(k==='s'&&last!=='s'){const r=el.querySelector('[data-prev]').getBoundingClientRect();sparkles(r.left+r.width/2,r.top+r.height/2,12);chime();}last=k;};
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(x.sec)S.cur.sec=Math.max(5,S.cur.sec+d*5);else S.cur.reps=Math.max(1,S.cur.reps+d);tick();const v=el.querySelector('[data-val]');v.classList.remove('bump');void v.offsetWidth;v.classList.add('bump');upd();});
+  el.querySelectorAll('[data-kg]').forEach(b=>b.onclick=()=>{S.cur.kg=Math.max(2,S.cur.kg+(+b.dataset.kg));tick();upd();});
+  el.querySelector('[data-log]').onclick=()=>logSet(el,x,kind());
+  el.querySelector('[data-stop]').onclick=()=>{tick();finishSession();};
+  el.querySelector('[data-quit]').onclick=()=>{tick();go('session','back');};
+  last=kind();upd();}};
+function logSet(el,x,k){const btn=el.querySelector('[data-log]');if(btn.disabled)return;btn.disabled=true;
+ const from=el.querySelector('[data-prev]').getBoundingClientRect(),tj=el.querySelector(`[data-sj="${x.m}"] svg`),to=tj.getBoundingClientRect(),app=$('#app').getBoundingClientRect();
+ const f=document.createElement('div');f.className='fly';f.innerHTML=`<svg viewBox="0 0 30 30" width="30" height="30" style="overflow:visible">${marble(15,15,11,MI[x.m].c,k)}</svg>`;$('#fx').appendChild(f);
+ const x0=from.left-app.left+from.width/2-15,y0=from.top-app.top+from.height/2-15,x1=to.left-app.left+to.width/2-15,y1=to.top-app.top+to.height*0.45-15,mx=(x0+x1)/2,my=Math.min(y0,y1)-60;
+ el.querySelector('[data-prev]').style.opacity=.15;
+ f.animate([{transform:`translate(${x0}px,${y0}px) scale(1.9)`},{transform:`translate(${mx}px,${my}px) scale(1.2)`,offset:.55},{transform:`translate(${x1}px,${y1}px) scale(.42)`}],{duration:720,easing:'cubic-bezier(.45,.05,.55,1)'}).onfinish=()=>{
+  f.remove();S.live[x.m].push(k);S.logged.push({m:x.m,k});if(k==='s')S.shinyToday++;
+  const box=el.querySelector(`[data-sj="${x.m}"]`);const n=S.live[x.m].length;box.innerHTML=jarSVG(x.m,S.live[x.m],{dropFrom:n-1,popLid:n===4})+`<span>${MI[x.m].n.slice(0,5)}</span>`;
+  clink(k==='m'?1.2:1);if(n===4)setTimeout(pop,330);if(k==='s')sparkles(to.left+to.width/2,to.top+to.height/2,10);
+  setTimeout(()=>{S.qi++;if(S.qi>=S.queue.length)finishSession();else go('player');},n===4?820:620);};}
+function finishSession(){go('done');}
+/* DONE */
+SCREENS.done={tab:null,nonav:true,html(){const n=S.logged.length;const allFull=M.every(m=>(S.pre[m.k].length+S.logged.filter(l=>l.m===m.k).length)>=4);
+ return `<div style="text-align:center;margin-top:18px"><div class="fc" style="font-size:23px;font-weight:700;color:var(--em)">${MODES[S.mode].min} minutes · +${n} marble${n===1?'':'s'}</div>
+ <h1 style="margin-top:2px;font-size:34px">${allFull?'Every jar, lid on.':'Nice. Marbles in.'}</h1><p class="lead">${allFull?"That's your whole week's minimum.":"Every one of these counts toward your week."}</p></div>
+ <div data-jars>${jarsHTML(S.pre)}</div>
+ <div class="card fadeup" data-shiny style="margin-top:20px;display:flex;align-items:center;gap:12px;opacity:0"><svg viewBox="0 0 30 30" width="34" height="34" style="overflow:visible;flex:none">${marble(15,15,11,'butter','s')}</svg><div style="font-size:14px;line-height:1.4">${S.shinyToday?`<b>${S.shinyToday} shiny today.</b> <span style="color:var(--sub)">You beat last time. That's getting stronger.</span>`:`<b>All marbles in.</b> <span style="color:var(--sub)">Next time, beat one lift for a shiny one.</span>`}</div></div>
+ <div style="margin-top:16px;text-align:center;font-size:14px;font-weight:700">How did that feel?</div>
+ <div style="display:flex;gap:8px;margin-top:8px" data-feel>${['Easy','Just right','Too much'].map((t,i)=>`<button class="chip press ${i===1?'on':''}" style="flex:1;height:46px">${t}</button>`).join('')}</div>
+ <p data-feeltxt style="font-size:12.5px;color:var(--sub);text-align:center;margin:8px 0 0;min-height:18px">Perfect. We'll keep next week just like this.</p>
+ <button class="btn em press" data-shelf style="margin-top:14px">${allFull?'Put this week on the shelf':'Back to my jars'}</button>`;},
+ init(el){const box=el.querySelector('[data-jars]');const cnt={};M.forEach(m=>cnt[m.k]=S.pre[m.k].slice());
+  S.logged.forEach((l,i)=>setTimeout(()=>{cnt[l.m].push(l.k);const n=cnt[l.m].length;const jb=box.querySelector(`[data-jar="${l.m}"]`);
+   jb.innerHTML=jarSVG(l.m,cnt[l.m],{dropFrom:n-1,popLid:n===4})+`<b>${MI[l.m].n}</b><span>${n>=4?'lid on ✓':(4-n)+' to go'}</span>`;jb.classList.toggle('done',n>=4);
+   clink(1+(i%3)*.06);if(n===4)setTimeout(pop,320);if(l.k==='s'){const r=jb.getBoundingClientRect();setTimeout(()=>sparkles(r.left+r.width/2,r.top+r.height*.6,8),200);}
+  },500+i*380));
+  setTimeout(()=>{el.querySelector('[data-shiny]').style.opacity=1;if(S.shinyToday)chime();},600+S.logged.length*380);
+  S.week=JSON.parse(JSON.stringify(S.pre));S.logged.forEach(l=>S.week[l.m].push(l.k));
+  const txt={Easy:"Easy? We'll hold it one more week, then add a little.",'Just right':"Perfect. We'll keep next week just like this.",'Too much':"Thanks. We'll trim next week. Less is still enough."};
+  el.querySelectorAll('[data-feel] button').forEach(b=>b.onclick=()=>{tick();el.querySelectorAll('[data-feel] button').forEach(x=>x.classList.remove('on'));b.classList.add('on');el.querySelector('[data-feeltxt]').textContent=txt[b.textContent];});
+  el.querySelector('[data-shelf]').onclick=()=>{tick();const all=filled(S.week)>=28;if(all){S.justShelved=true;go('shelf');}else go('hub');};}};
+/* SHELF */
+const HIST=[[28,2],[28,3],[29,3],[30,4],[31,4],[9,0],[30,4],[31,5],[32,5],[32,6],[33,6]];
+function weekJar(n,sh,label,lid,small,anim,colI){const cols=['peach','blue','butter','lilac','sage'];let o=`<svg viewBox="0 0 80 112" style="width:100%;height:auto;overflow:visible" aria-hidden="true"><rect x="6" y="14" width="68" height="94" rx="18" fill="#FFFDF8" opacity=".75"/>`;
+ let rng=n*7+3;const R=()=>{rng=(rng*9301+49297)%233280;return rng/233280;};const shiny=new Set();while(shiny.size<Math.min(sh,n))shiny.add(Math.floor(R()*n));
+ for(let i=0;i<n;i++){const row=Math.floor(i/6),c=i%6,x=14+c*10.4+(row%2?5:0),y=100-row*9;if(x>70)continue;const r=small?3.3:4.7;
+  o+=`<circle class="mb ${anim?'drop':''}" style="${anim?`animation-delay:${i*35}ms`:''}" cx="${x}" cy="${y}" r="${r}" fill="url(#h-${cols[i%5]})" stroke="${shiny.has(i)?'#D6AE3C':'#2F2C36'}" stroke-width="${shiny.has(i)?1.6:.9}"/>`;}
+ o+=`<path d="M6 20Q6 108 24 108H56Q74 108 74 20" fill="none" stroke="#2F2C36" stroke-width="2.2" filter="url(#wob)"/>`;
+ o+=lid?`<rect class="lid ${anim?'pop':''}" style="${anim?`animation-delay:${n*35+150}ms`:''}" x="2" y="7" width="76" height="13" rx="5" fill="url(#h-${cols[colI%5]})" stroke="#2F2C36" stroke-width="2"/>`:`<path d="M3 20H77" stroke="#2F2C36" stroke-width="2.2"/>`;
+ return `<div style="width:23%;text-align:center"><div class="fc" style="font-size:16px;line-height:1;margin-bottom:3px;color:${label==='this week'?'var(--em)':'var(--ink)'};white-space:nowrap">${label}</div>${o}</svg></div>`;}
+SCREENS.shelf={tab:'shelf',html(){const tw=totals(S.week),done=filled(S.week)>=28,shelved=S.shelved||S.justShelved;
+ const weeks=HIST.map((w,i)=>({n:w[0],s:w[1],l:i===5?'wk 6 · hol':'wk '+(i+1),lid:true,small:i===5}));
+ weeks.push({n:tw.t,s:tw.s,l:shelved?'wk 12':'this week',lid:shelved,small:false,anim:!!S.justShelved});
+ let rows='';for(let r=0;r<3;r++){rows+=`<div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px">${weeks.slice(r*4,r*4+4).map((w,i)=>weekJar(w.n,w.s,w.l,w.lid,w.small,w.anim,r*4+i)).join('')}</div>
+  <svg viewBox="0 0 360 16" preserveAspectRatio="none" style="display:block;width:100%;height:14px;margin:-2px 0 18px" aria-hidden="true"><rect x="0" y="2" width="360" height="11" fill="url(#h-butter)" filter="url(#cr)"/><path d="M0 2H360M0 13H360" stroke="#2F2C36" stroke-width="2" filter="url(#wob)"/></svg>`;}
+ const all=HIST.reduce((a,w)=>a+w[0],0)+tw.t,sh=HIST.reduce((a,w)=>a+w[1],0)+tw.s;
+ return `<div class="top"><div class="word">bare minimum<i>.</i></div><div class="tag">12 weeks</div></div>
+ <h1>Your shelf.</h1><p class="lead">Every week you finish gets a jar and a lid. Gold rims are sets where you beat last time.</p>
+ <div class="shelfwrap" role="img" aria-label="Twelve weekly jars on three shelves">${rows}</div>
+ <div class="card" style="display:flex;gap:22px"><div><div class="fh" style="font-size:26px;font-weight:600" data-count>${all}</div><div style="font-size:12px;color:var(--sub)">marbles</div></div><div><div class="fh" style="font-size:26px;font-weight:600;color:var(--gold)">${sh}</div><div style="font-size:12px;color:var(--sub)">shiny</div></div><div><div class="fh" style="font-size:26px;font-weight:600">${shelved?12:11} / ${shelved?12:11}</div><div style="font-size:12px;color:var(--sub)">weeks lidded</div></div></div>
+ ${shelved?`<p class="fc" style="font-size:22px;text-align:center;color:var(--em);margin:14px 0 0">twelve weeks. not one missed.</p>`:''}`;},
+ init(el){if(S.justShelved){setTimeout(()=>{pop();chime();const c=el.querySelector('[data-count]');},28*35+300);S.justShelved=false;S.shelved=true;S.week=Object.fromEntries(M.map(m=>[m.k,[]]));}}};
+/* LEARN */
+SCREENS.learn={tab:'learn',html(){const c=(h,p,s)=>`<div class="card science"><div class="fc">${h}</div><p>${p}</p><small>${s}</small></div>`;
+ return `<div class="top"><div class="word">bare minimum<i>.</i></div><div class="tag">the why</div></div><h1>The science, in one line each.</h1><p class="lead">Every rule in the app has a study behind it.</p>
+ ${c('Why 4 marbles a muscle?','When you’re starting out, even fewer than 5 hard sets a week builds muscle. 4 is your floor, not your ceiling.','Schoenfeld et al., 2017 · dose–response meta-analysis')}
+ ${c('Why stop 1–2 reps short?','Getting close to failure drives growth. Going all the way there isn’t needed, and it makes you more tired.','Refalo et al., 2023 · proximity-to-failure meta-analysis')}
+ ${c('Why do small sessions count?','How you spread your sets across the week matters far less than actually doing them.','Schoenfeld et al., 2019 · training frequency meta-analysis')}
+ ${c('Why the shiny marble?','Muscles adapt to what you ask of them. A rep or a couple of kilos more than last time is how you keep asking.','Progressive overload, the oldest rule in strength training')}`;}};
+/* US */
+SCREENS.us={tab:'us',html(){const cr=(ic,t,s,c)=>`<div class="ex"><span style="width:38px;height:38px;border-radius:19px;background:${c};border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none">${I(ic,18,2)}</span><div><div class="n" style="font-size:14.5px">${t}</div><div class="d">${s}</div></div></div>`;
+ return `<div class="top"><div class="word">Get to know us</div><div class="tag">the human bit</div></div>
+ <div style="position:relative;width:150px;height:150px;margin:18px auto 0"><svg viewBox="0 0 150 150" style="position:absolute;inset:0" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="url(#h-peach)" filter="url(#cr)"/></svg>
+ <div style="position:absolute;inset:14px;border-radius:50%;border:2px solid var(--ink);background:#EFE6D6;display:flex;align-items:center;justify-content:center" class="fh"><span style="font-size:54px;font-weight:600">G</span></div></div>
+ <div style="text-align:center;margin-top:12px"><h1 style="margin:0">George Mills</h1><div style="font-size:14px;color:var(--sub);margin-top:4px">Founder · exercise scientist</div></div>
+ <p style="font-size:14.5px;line-height:1.5;margin:14px 0 0">I study skeletal muscle for a living, and I've worked with people in gyms and with people living with disease. Both taught me the same thing: <b>the best plan is the one you'll actually do.</b> Bare Minimum is the least that works, and nothing you don't need.</p>
+ <div style="margin-top:8px">${cr('bolt','BSc Exercise Science','The foundations','#CFE3C2')}${cr('book','PhD, skeletal muscle physiology','In progress','#C8DCF1')}${cr('heart','Published research','Peer-reviewed papers on muscle','#F8E7AA')}${cr('body','Gyms and clinics','The general public and people living with disease','#DDD0EF')}</div>
+ <div style="display:flex;gap:8px;margin-top:18px"><button class="chip press" data-setup style="flex:1">Replay setup</button><button class="chip press" data-snd style="flex:1">${S.sound?'Sound on':'Sound off'}</button><button class="chip press" data-reset style="flex:1">Reset demo</button></div>`;},
+ init(el){el.querySelector('[data-setup]').onclick=()=>{tick();go('w1');};el.querySelector('[data-snd]').onclick=e=>{S.sound=!S.sound;e.target.textContent=S.sound?'Sound on':'Sound off';tick();};
+  el.querySelector('[data-reset]').onclick=()=>{const snd=S.sound;S=fresh();S.sound=snd;toast('Demo reset');go('hub');};}};
+/* WIZARD */
+function wtop(n,prev){return `<div class="top"><button class="iconbtn" data-wback="${prev}" aria-label="Back">${I('back',20,2.2)}</button><div class="wdots">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''} ${i===n?'cur':''}"></span>`).join('')}</div><span style="width:42px"></span></div>`;}
+function winit(el){el.querySelectorAll('[data-wback]').forEach(b=>b.onclick=()=>{tick();go(b.dataset.wback,'back');});}
+SCREENS.w1={nonav:true,html(){return `<div class="top"><div class="word">bare minimum<i>.</i></div><span></span></div>
+ <div style="position:relative;height:300px;margin-top:10px"><svg viewBox="0 0 350 300" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true">
+ <path d="M30 170C20 70 120 20 200 26 300 34 340 120 322 196 306 266 230 296 160 290 80 282 36 240 30 170Z" fill="url(#h-peach)" filter="url(#cr)" opacity=".8"/><circle cx="300" cy="40" r="26" fill="url(#h-butter)" filter="url(#cr)"/></svg>
+ <div data-wjars style="position:absolute;left:12%;right:12%;top:60px;display:flex;gap:10px;align-items:flex-end"></div></div>
+ <h1 style="font-size:36px;line-height:1.02">The least you can do.<br><i style="color:var(--em)">That still works.</i></h1>
+ <p class="lead">Fill your jars with the minimum effective dose. Setup takes about a minute.</p>
+ <label for="nm" style="display:block;font-size:13px;font-weight:700;margin-top:18px">What should we call you?</label>
+ <input id="nm" class="input" style="margin-top:6px" value="${S.name}" autocomplete="off" enterkeyhint="next">
+ <button class="btn em press" data-next style="margin-top:14px">Let's go</button>`;},
+ init(el){const wj=el.querySelector('[data-wjars]');const ks=['chest','legs','arms'];wj.innerHTML=ks.map(k=>`<div style="flex:1">${jarSVG(k,[])}</div>`).join('');
+  const seq=[['chest','n'],['legs','n'],['arms','s'],['chest','n'],['legs','n'],['chest','n'],['arms','n'],['chest','s']];const c={chest:[],legs:[],arms:[]};
+  seq.forEach(([k,kd],i)=>setTimeout(()=>{if(cur!=='w1')return;c[k].push(kd);wj.children[ks.indexOf(k)].innerHTML=jarSVG(k,c[k],{dropFrom:c[k].length-1,popLid:c[k].length===4});},500+i*330));
+  el.querySelector('[data-next]').onclick=()=>{tick();S.name=(el.querySelector('#nm').value||'Sam').trim();go('w2');};}};
+SCREENS.w2={nonav:true,html(){const o=(k,ic,t,s,c)=>`<button class="opt press ${S.goal.includes(k)?'on':''}" data-g="${k}"><span style="width:44px;height:44px;border-radius:22px;background:${c};border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none">${I(ic,22,2)}</span><div style="flex:1"><div class="t">${t}</div><div class="s">${s}</div></div><span data-tick style="width:26px;height:26px;border-radius:13px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:${S.goal.includes(k)?'var(--ink)':'transparent'};color:var(--bg)">${S.goal.includes(k)?I('check',15,2.6):''}</span></button>`;
+ return `${wtop(1,'w1')}<h1>What do you want most, ${S.name}?</h1><p class="lead">Pick up to two.</p>
+ ${o('stronger','bolt','Get stronger','A bit more, week by week','#F8E7AA')}${o('muscle','db','Build some muscle','A little more shape, slowly','#F6C4AE')}${o('feel','heart','Feel better day to day','Stairs, shopping, energy','#CFE3C2')}${o('stick','cal','Actually stick with it','Consistency over everything','#C8DCF1')}
+ <p class="fc" style="font-size:21px;margin:16px 0 0">whatever you pick, we start small. small is what sticks.</p><button class="btn press" data-next style="margin-top:14px">Continue</button>`;},
+ init(el){winit(el);el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tick();const k=b.dataset.g;if(S.goal.includes(k))S.goal=S.goal.filter(x=>x!==k);else{S.goal.push(k);if(S.goal.length>2)S.goal.shift();}
+  el.querySelectorAll('[data-g]').forEach(x=>{const on=S.goal.includes(x.dataset.g);x.classList.toggle('on',on);const t=x.querySelector('[data-tick]');t.style.background=on?'var(--ink)':'transparent';t.innerHTML=on?I('check',15,2.6):'';});});
+  el.querySelector('[data-next]').onclick=()=>{tick();go('w3');};}};
+SCREENS.w3={nonav:true,html(){const k=(id,ic,t,s,c)=>`<button class="kit press" data-k="${id}" style="background:${S.kit.includes(id)?c:'var(--card)'}" data-c="${c}"><span class="ic" style="background:${S.kit.includes(id)?'var(--card)':c}">${I(ic,24,2)}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+ return `${wtop(2,'w2')}<h1>What can you use?</h1><p class="lead">Tick everything you have. We only plan with what you tick.</p>
+ <div class="grid2">${k('gym','gym','A full gym','Machines, cables, the lot','#C8DCF1')}${k('db','db','Dumbbells','At home, any weight','#F6C4AE')}${k('band','band','Resistance bands','Light and cheap','#DDD0EF')}${k('body','body','Just my body','No kit at all','#CFE3C2')}</div>
+ <div class="card" style="margin-top:14px;border-style:dashed"><div class="fc" style="font-size:21px;font-weight:700;line-height:1">no kit? no problem</div><div style="font-size:13px;line-height:1.45;color:var(--sub);margin-top:4px">Bodyweight alone is enough to start building muscle.</div></div>
+ <button class="btn press" data-next style="margin-top:16px">Continue</button>`;},
+ init(el){winit(el);el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tick();const k=b.dataset.k;S.kit=S.kit.includes(k)?S.kit.filter(x=>x!==k):[...S.kit,k];const on=S.kit.includes(k);b.style.background=on?b.dataset.c:'var(--card)';b.querySelector('.ic').style.background=on?'var(--card)':b.dataset.c;});
+  el.querySelector('[data-next]').onclick=()=>{tick();go('w4');};}};
+SCREENS.w4={nonav:true,html(){const t=(m,l,badge)=>`<button class="opt press ${S.time===m?'on':''}" data-t="${m}" style="height:64px"><span class="fh" style="font-size:26px;font-weight:600;width:64px">${m===45?'45+':m}</span><span style="flex:1;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px">${l}${badge?'<span class="pill" style="background:#4F8A49">recommended</span>':''}</span></button>`;
+ return `${wtop(3,'w3')}<h1>How long per session?</h1><p class="lead">Pick the time you'd still have on a bad day, not a good one.</p>
+ ${t(10,'minutes · the bare minimum')}${t(20,'minutes',true)}${t(30,'minutes')}${t(45,'minutes')}
+ <div data-note class="card" style="margin-top:14px;display:flex;gap:12px;align-items:center"></div><button class="btn press" data-next style="margin-top:16px">Continue</button>`;},
+ init(el){winit(el);const note=()=>{const n=el.querySelector('[data-note]');n.innerHTML=S.time>=45?`<span class="fc" style="font-size:22px;font-weight:700;line-height:1">sure?</span><span style="font-size:13.5px;line-height:1.4">45 minutes is great on a good day. Most weeks aren't good days. <b>20 covers your minimum.</b></span>`:`<svg viewBox="0 0 30 30" width="34" height="34" style="overflow:visible;flex:none">${marble(15,15,11,'sage')}</svg><span style="font-size:13.5px;line-height:1.4"><b>${S.time} minutes</b> ${S.time<=10?'still drops a marble in every jar. Small, but it counts.':'twice a week fills every jar.'}</span>`;n.classList.remove('fadeup');void n.offsetWidth;n.classList.add('fadeup');};
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tick();S.time=+b.dataset.t;el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',+x.dataset.t===S.time));note();});note();
+  el.querySelector('[data-next]').onclick=()=>{tick();go('w5');};}};
+SCREENS.w5={nonav:true,html(){return `${wtop(4,'w4')}<h1>How many days a week?</h1><p class="lead">Be honest. Missing a planned day feels worse than not planning it.</p>
+ <div style="display:flex;gap:6px;margin-top:20px" role="group" aria-label="Days per week">${[1,2,3,4,5,6].map(n=>`<button class="press" data-dy="${n}" style="flex:1;height:58px;border-radius:16px;border:1.5px solid var(--ink);font-family:var(--fh);font-size:24px;font-weight:600;transition:background .2s,color .2s">${n}</button>`).join('')}</div>
+ <div data-sense></div><button class="btn press" data-next style="margin-top:16px">Continue</button>`;},
+ init(el){winit(el);const paint=()=>{el.querySelectorAll('[data-dy]').forEach(b=>{const n=+b.dataset.dy,on=n===S.days;b.style.background=on?'var(--ink)':(n===2?'#CFE3C2':'var(--card)');b.style.color=on?'var(--bg)':'var(--ink)';});
+   const s=el.querySelector('[data-sense]');if(S.days>=4){s.innerHTML=`<div class="sense"><div class="fc" style="font-size:27px;font-weight:700;line-height:1">quick sense check</div><p style="margin:8px 0 0;font-size:15px;line-height:1.45">${S.days} days is a big jump from zero. <b>2 sessions a week already fills every jar.</b></p><p style="margin:6px 0 0;font-size:14px;line-height:1.45">Start with 2. When it feels easy, we'll suggest adding a day.</p>
+    <button class="btn press" data-two style="margin-top:14px;height:50px">Start with 2 (recommended)</button><button class="btn ghost press" data-keep style="margin-top:8px;height:46px">Keep ${S.days} anyway</button></div>`;
+    s.querySelector('[data-two]').onclick=()=>{tick();S.days=2;paint();};s.querySelector('[data-keep]').onclick=()=>{tick();go('w6');};el.querySelector('[data-next]').style.display='none';}
+   else{s.innerHTML=S.days===2?`<div class="card fadeup" style="margin-top:14px;display:flex;gap:12px;align-items:center"><svg viewBox="0 0 30 30" width="34" height="34" style="overflow:visible;flex:none">${marble(15,15,11,'sage','s')}</svg><span style="font-size:14px;line-height:1.4"><b>Perfect.</b> 2 a week fills every jar.</span></div>`:'';el.querySelector('[data-next]').style.display='';}};
+  el.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>{tick();S.days=+b.dataset.dy;paint();if(S.days>=4)buzz([12,40,12]);});paint();
+  el.querySelector('[data-next]').onclick=()=>{tick();go('w6');};}};
+SCREENS.w6={nonav:true,html(){return `${wtop(5,'w5')}<div data-build style="text-align:center;margin-top:60px"><div class="fc" style="font-size:24px;color:var(--sub)">building your plan<span data-dots>…</span></div></div>
+ <div data-plan style="display:none"><div class="fc" style="font-size:24px;font-weight:700;margin-top:18px">your plan, ${S.name}</div><h1 style="margin-top:0;font-size:54px;line-height:.95">${S.days} × ${S.time} min<span style="display:block;font-size:22px;margin-top:6px">a week. That's it.</span></h1>
+ ${jarsHTML(Object.fromEntries(M.map(m=>[m.k,[]])))}<p class="lead" style="text-align:center;margin-top:10px">7 jars. 4 marbles each. That's your minimum, every week.</p>
+ <div class="card" style="margin-top:14px;background:#FBE3D8"><div class="fh" style="font-size:18px;font-weight:600">Bad day? There's always a smaller version.</div><div style="font-size:13px;line-height:1.45;margin-top:4px">Every session has a 7-minute version. Small marbles, still in the jar.</div></div>
+ <button class="btn em press" data-go="hub" style="margin-top:16px">Start filling jars</button></div>`;},
+ init(el){winit(el);setTimeout(()=>{if(cur!=='w6')return;el.querySelector('[data-build]').style.display='none';const p=el.querySelector('[data-plan]');p.style.display='';p.classList.add('fadeup');
+  const lids=p.querySelectorAll('.jarbox');lids.forEach((b,i)=>{b.style.opacity=0;setTimeout(()=>{b.style.transition='opacity .3s, transform .4s';b.style.opacity=1;b.animate([{transform:'translateY(20px)'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.2,1.4,.4,1)'});clink(.7+i*.05);},200+i*120);});},1400);}};
+/* boot */
+const start=new URLSearchParams(location.search).get('start');
+go(start==='setup'?'w1':(SCREENS[start]?start:'hub'));
+</script>
+</body>
+</html>

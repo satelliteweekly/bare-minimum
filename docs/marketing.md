@@ -5,7 +5,7 @@
 **Rules that always apply:** no fake numbers, reviews or "guaranteed"; health claims cited or softened; no marble count, session length or sessions per week until they're decided; no tracking pixels without a consent banner; waitlist data stays out of AI tools.
 
 ## 0. Before spending anything
-- [ ] Waitlist on its own domain (e.g. `waitlist.joinbareminimum.com`), not `satelliteweekly.github.io`.
+- [ ] Waitlist on its own domain: `waitlist.joinbareminimum.com` (code done 21 Dec; George to add DNS and turn it on in GitHub, see roadmap).
 - [ ] Ghost newsletter sender name, email and reply-to say Bare Minimum.
 - [ ] Test sign-up end to end. Labels show in Ghost.
 - [ ] Ghost welcome email written (see 5).
