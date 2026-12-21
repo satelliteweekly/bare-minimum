@@ -10,7 +10,7 @@
    - **Custom domain, to do (George):**
      1. DNS, at the company the domain was bought from: add a **CNAME** record, host `waitlist`, value `satelliteweekly.github.io`.
      2. GitHub: Settings → Pages → Custom domain, enter `waitlist.joinbareminimum.com`, Save. When the DNS check passes, tick **Enforce HTTPS**.
-     3. Ghost: change the free-tier Welcome page to `https://waitlist.joinbareminimum.com/thanks.html`.
+     3. Ghost: change the free-tier Welcome page to `https://waitlist.joinbareminimum.com/thanks/`. Ghost adds a trailing slash, so `/thanks.html` gives a 404.
      4. Test a sign-up on the new address.
    - **To do (George):**
      - ~~Set `GHOST_URL` and `NEWSLETTER`~~ Done 19 Dec: `https://www.joinbareminimum.com` (the Ghost site's custom domain; `satellite-weekly.ghost.io` redirects there, and browsers block the redirect) and "Bare Minimum waitlist". Checked from Claude's session: Ghost accepts cross-site requests, and a dry run with an invalid email got Ghost's normal validation error. Adding `?preview` to the URL fakes a successful sign-up for testing.
