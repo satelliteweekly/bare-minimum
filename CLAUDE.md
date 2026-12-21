@@ -7,7 +7,8 @@ This file is read at the start of every session. Keep it current: when a decisio
 ## Status (14 Dec 2026)
 
 - **Design direction is final:** the original *marbles in jars* concept in the *pencil-pastel* style. See `docs/showcase/bare-minimum-marbles-showcase.png`.
-- **Clickable demo:** `index.html` in this repo (single file, vanilla JS, installable as a PWA). It is the shop front for screen recordings, TikTok and a waitlist page. It is not the real app yet.
+- **Waitlist page (live):** `index.html` at the repo root, served at **https://waitlist.joinbareminimum.com** (GitHub Pages, custom domain). Sign-ups go to Ghost (www.joinbareminimum.com, newsletter "Bare Minimum waitlist"). The thank-you page is `thanks.html`.
+- **Clickable demo:** `demo/index.html` (single file, vanilla JS, installable as a PWA). It is the shop front for screen recordings, TikTok and a waitlist page. It is not the real app yet.
 - **Next:** mock-ups, then a waitlist landing page, then the real build. See `docs/roadmap.md`.
 - **Satellite Weekly** (the muscle-science newsletter in `satelliteweekly/satellite-pipeline`) is **paused**. Its Sunday workflow is disabled. Its Ghost site will host the Bare Minimum waitlist.
 
@@ -21,13 +22,15 @@ This file is read at the start of every session. Keep it current: when a decisio
 | Decisions, and directions tried and dropped | `docs/decisions.md` |
 | Roadmap and known issues | `docs/roadmap.md` |
 | Final showcase and screen captures | `docs/showcase/` |
-| The demo | `index.html`, `manifest.json`, `icon-*.png` |
+| The waitlist page | `index.html`, `thanks.html`, `img/`, `fonts/`, `CNAME` (`waitlist/` only redirects old links) |
+| The demo | `demo/` (`index.html`, `manifest.json`, `icon-*.png`), live at `/demo/` but not linked anywhere |
+| Marketing plan | `docs/marketing.md` |
 
 ## Running the demo
 
-- Open `index.html` in a browser (phone-sized window). No build step.
+- Open `demo/index.html` in a browser (phone-sized window). No build step.
 - `?start=setup` opens the setup wizard, `?start=hub` opens home. Holding the "bare minimum" wordmark resets the demo.
-- Live via GitHub Pages once enabled: Settings → Pages → Branch `main`, folder `/` (root). URL: https://satelliteweekly.github.io/bare-minimum/
+- Live via GitHub Pages from `main`, root folder. URL: https://waitlist.joinbareminimum.com/demo/ (was satelliteweekly.github.io/bare-minimum/).
 
 ## Standing rules (from George, always apply)
 

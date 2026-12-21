@@ -1,6 +1,6 @@
 # Screens (the final 16)
 
-Captured from `index.html`, in flow order. The images are in `docs/showcase/`, and the overview is `bare-minimum-marbles-showcase.png`. Demo data uses the name Sam.
+Captured from the demo (`demo/index.html`), in flow order. The images are in `docs/showcase/`, and the overview is `bare-minimum-marbles-showcase.png`. Demo data uses the name Sam.
 
 ## Setup
 

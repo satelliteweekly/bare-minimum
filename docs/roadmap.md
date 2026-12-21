@@ -6,7 +6,12 @@
 3. **Turn on GitHub Pages** so the demo is live: Settings → Pages → `main` / root. George does this; the API is blocked from Claude's sessions.
 
 ## Next: shop front
-4. **Waitlist landing page.** Built (draft): `waitlist/index.html` and `waitlist/privacy.html`. Once Pages is on, it lives at `/bare-minimum/waitlist/`.
+4. **Waitlist landing page.** Live. Now at the site root (`index.html`, `thanks.html`) for **waitlist.joinbareminimum.com**. The demo moved to `demo/`.
+   - **Custom domain, to do (George):**
+     1. DNS, at the company the domain was bought from: add a **CNAME** record, host `waitlist`, value `satelliteweekly.github.io`.
+     2. GitHub: Settings → Pages → Custom domain, enter `waitlist.joinbareminimum.com`, Save. When the DNS check passes, tick **Enforce HTTPS**.
+     3. Ghost: change the free-tier Welcome page to `https://waitlist.joinbareminimum.com/thanks.html`.
+     4. Test a sign-up on the new address.
    - **To do (George):**
      - ~~Set `GHOST_URL` and `NEWSLETTER`~~ Done 19 Dec: `https://www.joinbareminimum.com` (the Ghost site's custom domain; `satellite-weekly.ghost.io` redirects there, and browsers block the redirect) and "Bare Minimum waitlist". Checked from Claude's session: Ghost accepts cross-site requests, and a dry run with an invalid email got Ghost's normal validation error. Adding `?preview` to the URL fakes a successful sign-up for testing.
      - Confirm link: set Ghost's free-tier **Welcome page** to `…/waitlist/thanks.html`, so confirming lands on "You're in" and not the Ghost homepage.

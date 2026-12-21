@@ -13,6 +13,12 @@ Newest first. Record what was decided, and what was tried and dropped, so it isn
 - **Instagram logo: "bm" monogram** in Fraunces italic, with a peach marble as the full stop, on cream (option C of five).
 - **The marbles-per-jar number is not decided.** Marketing must not say "4 marbles". Ads now say "fill a jar" and "a few hard sets per muscle". The demo still uses 4 for now.
 
+## 2026-12-21
+- **Waitlist moves to its own address: `waitlist.joinbareminimum.com`** (GitHub Pages custom domain; Ghost keeps `www.`).
+  - The waitlist is now the site's homepage.
+  - The demo moved to `/demo/`. It's not linked anywhere, but it's still live for screen recordings.
+  - Old `…/waitlist/` links redirect to the new pages.
+
 ## 2026-12-19 (later)
 - **No timing or frequency in marketing yet.** Session length, sessions per week and the 7-minute mode aren't decided (the app isn't built), just like the marble count.
   - The landing page now has no minutes or sessions per week. The app screens on it were re-captured without session times.
