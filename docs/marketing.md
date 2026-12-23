@@ -9,8 +9,22 @@
 - [ ] Ghost newsletter sender name, email and reply-to say Bare Minimum.
 - [ ] Test sign-up end to end. Labels show in Ghost.
 - [ ] Ghost welcome email written (see 5).
-- [ ] UTM links for every channel, e.g. `?utm_source=tiktok&utm_campaign=hook-split`. *(The page needs a small change to save UTMs as Ghost labels; Claude can add it.)*
+- [x] Link tagging (done 23 Dec). Every sign-up gets a `src-…` label in Ghost, plus `cmp-…` if the link has a campaign. There are no cookies: it's read from the link (`?s=` / `?c=`, or `utm_source` / `utm_campaign`) and, failing that, from the referring site. The share buttons add `?s=share`.
 - [ ] Ad carousel and video re-cut with no timing claims.
+
+## Links to use
+| Where | Link | Ghost label |
+|---|---|---|
+| TikTok bio | `waitlist.joinbareminimum.com/?s=tiktok` | `src-tiktok` |
+| Instagram bio | `waitlist.joinbareminimum.com/?s=instagram` | `src-instagram` |
+| Meta ads (Ads Manager → URL parameters) | `s=meta&c={{ad.name}}` | `src-meta`, `cmp-<ad name>` |
+| TikTok ads | `waitlist.joinbareminimum.com/?s=tiktok-ads&c=<ad name>` | `src-tiktok-ads`, `cmp-…` |
+| A creator | `waitlist.joinbareminimum.com/?s=creator-<name>` | `src-creator-<name>` |
+| Email, newsletter, PR | `?s=email`, `?s=press-<outlet>` | `src-…` |
+| Friends sharing | added automatically | `src-share` |
+| No tag | none | `src-direct`, or a guess from the referrer (`src-instagram`…) |
+
+To see results: Ghost → Members → Filter → Label → `src-…`. Count confirmed members per label each week.
 
 ## 1. Organic content (weeks 1–4, free): find the hooks that work
 - Post 3–5 short videos a week on TikTok and Instagram Reels, plus 1 carousel a week.

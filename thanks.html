@@ -68,7 +68,7 @@ footer a{color:var(--sub)}
  <footer><a href="https://www.joinbareminimum.com/privacy/" target="_blank" rel="noopener">Privacy</a></footer>
 </div>
 <script>
-document.getElementById('share').onclick=async e=>{const url=new URL('./',location.href).href,text='The workout app for people who hate working out. Join the waitlist:';
+document.getElementById('share').onclick=async e=>{const url=new URL('./?s=share',location.href).href,text='The workout app for people who hate working out. Join the waitlist:';
  if(navigator.share){try{await navigator.share({title:'Bare Minimum',text,url});}catch(_){}}
  else{try{await navigator.clipboard.writeText(url);e.target.textContent='Link copied ✓';}catch(_){}}};
 </script>

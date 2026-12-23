@@ -336,12 +336,19 @@ document.querySelectorAll('[data-form]').forEach((slot,i)=>{
  if(i>0)f.querySelector('details.qs').remove(); // keep the closing form simple
  slot.replaceWith(f);
 });
+/* ---------- where did they come from? (no cookies: read from the link and referrer at sign-up) ---------- */
+const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+function sourceLabels(){const q=new URLSearchParams(location.search);
+ let src=clean(q.get('s')||q.get('utm_source')),cmp=clean(q.get('c')||q.get('utm_campaign'));
+ if(!src){let h='';try{h=new URL(document.referrer).hostname;}catch(_){}
+  src=/instagram/.test(h)?'instagram':/tiktok/.test(h)?'tiktok':/facebook|fb\./.test(h)?'facebook':/google\./.test(h)?'google':/reddit/.test(h)?'reddit':(h&&!h.endsWith('joinbareminimum.com'))?'other-site':'direct';}
+ return ['src-'+src,...(cmp?['cmp-'+cmp]:[])];}
 const show=(f,cls,html)=>{const m=f.querySelector('.msg');m.className='msg on '+cls;m.innerHTML=html;};
 document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{
  e.preventDefault();
  const email=f.email.value.trim(),btn=f.querySelector('.btn');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){show(f,'err','<p>That email doesn\'t look quite right. Mind checking it?</p>');f.email.focus();return;}
- const labels=[LABEL,...[...f.querySelectorAll('input[name=kit]:checked')].map(x=>'kit-'+x.value),...[...f.querySelectorAll('input[name=why]:checked')].map(x=>'why-'+x.value)];
+ const labels=[LABEL,...sourceLabels(),...[...f.querySelectorAll('input[name=kit]:checked')].map(x=>'kit-'+x.value),...[...f.querySelectorAll('input[name=why]:checked')].map(x=>'why-'+x.value)];
  const preview=new URLSearchParams(location.search).has('preview');
  if(!GHOST_URL&&!preview){show(f,'err','<h3>Not open yet.</h3><p>Sign-ups aren\'t switched on yet. Check back very soon.</p>');return;}
  btn.disabled=true;btn.textContent='Joining…';
@@ -356,7 +363,7 @@ document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',as
   f.querySelector('.row').style.display='none';f.querySelector('details.qs')?.remove();f.querySelector('.fine').style.display='none';
   show(f,'ok',`<h3>Nearly in. Check your inbox.</h3><p>We've sent a link to <b>${email.replace(/[<>&"]/g,'')}</b>. Tap it to confirm your place. (Check spam if it's not there.)</p>
    <div class="share"><button type="button" data-share>Share with a friend</button></div>`);
-  f.querySelector('[data-share]').onclick=async()=>{const url=location.origin+location.pathname,text='The workout app for people who hate working out. Join the waitlist:';
+  f.querySelector('[data-share]').onclick=async()=>{const url=location.origin+location.pathname+'?s=share',text='The workout app for people who hate working out. Join the waitlist:';
    if(navigator.share){try{await navigator.share({title:'Bare Minimum',text,url});}catch(_){}}
    else{await navigator.clipboard?.writeText(url);f.querySelector('[data-share]').textContent='Link copied ✓';}};
  }catch(err){
