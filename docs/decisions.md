@@ -2,6 +2,25 @@
 
 Newest first. Record what was decided, and what was tried and dropped, so it isn't re-proposed.
 
+
+## 2026-12-31
+- **Marble rules decided:**
+  - Users rate their reps in reserve after each set. RIR ≤ 3 earns a marble.
+  - Shiny means beating their RIR-adjusted e1RM best of the last 8 weeks (reps + RIR for bodyweight moves, seconds for holds).
+  - RIR 4+ is a grey "practice" marble that rests beside the jar and never fills it.
+  - **Small marbles are dropped.** Bare minimum means fewer hard sets, not easier ones.
+  - The lid drops a notch per marble (no side ticks, no fill line).
+  - Setup teaches failure and RIR with interactive lessons.
+  - Parked: learning weeks for complete beginners.
+- **Plan reveal:** the 12-week shelf time-lapse (option D of four).
+- **The real app is being built** in a separate private repo: `satelliteweekly/bare-minimum-app`.
+  - Stack: Expo (React Native, TypeScript) + Expo Router, for iOS first, with Android later from the same code.
+  - Data: an append-only log of what the user did. Jars, marbles and the shelf are calculated from it, so rules can change with no migration.
+  - Rules and the exercise library are data files. A Lab tab tunes them live.
+  - Local-first for now. Later: Supabase (UK/EU region, Sign in with Apple and email), RevenueCat on Apple in-app purchases, TestFlight for the beta, then Sentry and PostHog.
+  - George tests in Expo Go via EAS Update (Expo account `bareminimum.app`, channel `preview`).
+  - Chosen over a web prototype, so nothing has to be rebuilt later.
+- **Keep the original jars and marbles.** Five redesigns were mocked up on the home screen: mason jar, biscuit jar, watercolour, jam jar with a gingham cloth top, and sticker. George chose the original pencil-hatch jars and marbles. Don't re-propose these.
 ## 2026-12-19
 - **Ad carousel is the phone-led set** (this replaces the 14 Dec "statement" pick):
   1. "The workout app for people who hate working out." (home screen)

@@ -9,7 +9,8 @@ This file is read at the start of every session. Keep it current: when a decisio
 - **Design direction is final:** the original *marbles in jars* concept in the *pencil-pastel* style. See `docs/showcase/bare-minimum-marbles-showcase.png`.
 - **Waitlist page (live):** `index.html` at the repo root, served at **https://waitlist.joinbareminimum.com** (GitHub Pages, custom domain). Sign-ups go to Ghost (www.joinbareminimum.com, newsletter "Bare Minimum waitlist"). The thank-you page is `thanks.html`.
 - **Clickable demo:** `demo/index.html` (single file, vanilla JS, installable as a PWA). It is the shop front for screen recordings, TikTok and a waitlist page. It is not the real app yet.
-- **Next:** mock-ups, then a waitlist landing page, then the real build. See `docs/roadmap.md`.
+- **The real app:** being built in `satelliteweekly/bare-minimum-app` (Expo). George tests it in Expo Go. See that repo's `CLAUDE.md`.
+- **Next:** build out the app (exercise library, rules, accounts), then a free feedback beta via TestFlight. See `docs/roadmap.md`.
 - **Satellite Weekly** (the muscle-science newsletter in `satelliteweekly/satellite-pipeline`) is **paused**. Its Sunday workflow is disabled. Its Ghost site will host the Bare Minimum waitlist.
 
 ## Where things are

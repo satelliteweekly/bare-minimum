@@ -37,7 +37,11 @@
 - How many marbles fill a jar (hard sets per muscle per week)? Not decided. The demo uses 4; the copy should avoid a number until it's settled.
 - Session length, sessions per week and the short or 7-minute modes? Not decided. The copy should avoid them too.
 
-## Later: the real app
+## The real app (started 31 Dec 2026)
+- Repo: `satelliteweekly/bare-minimum-app`. Architecture and working rules are in its `CLAUDE.md`.
+- Now: build mode, tested in Expo Go. Next: refine the exercise library and rules with George, then accounts (Supabase), a development build plus TestFlight (needs the Apple Developer Program), and a free feedback beta.
+
+## Later: the real app (original notes)
 - Choose the stack (PWA first, or native) and plan the data model: users, plan, sessions, sets, marbles, weeks.
 - Exercise library and session generator ("built from what your jars are missing"), with kit filters and time modes.
 - Progression rules: shiny marble when you beat last time; feel check adjusts next week.
